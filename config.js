@@ -3,7 +3,7 @@
 // ============================================================
 window.FUNIL_CONFIG = {
   produto: "Protocolo Corpo Leve 28",
-  checkoutUrl: "https://pay.exemplo.com/SEU-CHECKOUT", // Kiwify / Hotmart / Eduzz
+  checkoutUrl: "https://pay.cakto.com.br/afwjbbg_1411334", // checkout da Cakto (as UTMs do anúncio são repassadas)
   precoDe: "297,00",
   precoPor: "19,90",
   // Parcelamento exibido na página (ex: "3x de R$ 7,13"). Vazio = mostra "Pagamento único, no Pix ou no cartão".
