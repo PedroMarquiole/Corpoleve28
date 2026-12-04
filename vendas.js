@@ -67,16 +67,43 @@
     if (usaAnimada) return `<div id="vslAnim"></div>`;
     return `<div class="vsl-empty"><span>Seu vídeo de vendas aparece aqui</span><small>Configure vslUrl ou vslEmbedHtml em config.js</small></div>`;
   }
+  // Meta do teste (mesma conta do resultado do quiz)
+  let metaTxt = "";
+  if (fezQuiz && answers.peso && answers.meta && answers.meta < answers.peso) {
+    const semanas = Math.max(4, Math.ceil((answers.peso - answers.meta) / (answers.peso * 0.0105)));
+    const data = new Date(Date.now() + semanas * 7 * 864e5);
+    const longe = semanas > 40;
+    metaTxt = `${answers.meta} kg até ${data.toLocaleDateString("pt-BR", longe ? { day: "numeric", month: "long", year: "numeric" } : { day: "numeric", month: "long" })}`;
+  }
+  const ofertaJaAberta = (() => { try { return sessionStorage.getItem("cl28_revelado") === "1"; } catch (e) { return false; } })();
   $("#topo").innerHTML = `
     <div class="vsl-head">
-      ${pf ? `<p class="kicker">Perfil: ${pf}</p>` : ""}
-      <h1>${nome ? nome + ", assista" : "Assista"} antes de começar o seu plano</h1>
-      <p class="lead">${pf
-        ? `Neste vídeo você entende por que quem tem o perfil ${pf} não consegue emagrecer, e como você vai perder peso nos próximos 28 dias sem passar fome.`
-        : "Neste vídeo você entende por que é tão difícil emagrecer depois dos 30, e como perder peso em 28 dias sem passar fome."}</p>
+      ${pf ? `<p class="kicker">Seu perfil: ${pf}</p>` : ""}
+      <h1>${nome ? nome + ", veja" : "Veja"} por que você não emagrece <span class="h1-sub">(e como mudar isso em 28 dias)</span></h1>
+      <p class="vsl-cmd">Assista até o final: o seu plano aparece logo abaixo do vídeo.</p>
     </div>
     <div class="vsl ${C.vslFormato === "horizontal" ? "h" : "v"}">${vslHtml()}</div>
-    <p class="vsl-note">${usaAnimada ? "Toque no vídeo para pausar. Leva menos de 4 minutos." : "Confira se o som do seu celular está ligado."}</p>`;
+    <p class="vsl-note">${usaAnimada ? "Toque no vídeo para pausar. Leva menos de 4 minutos." : "Vídeo curto, menos de 4 minutos. Ligue o som do celular."}</p>
+    ${ofertaJaAberta || !C.vslDelaySegundos ? "" : `<div class="vsl-teaser" id="vslTeaser">
+      <span class="lock" aria-hidden="true"></span>
+      <div><b>Seu plano de 28 dias será liberado durante o vídeo</b><span>Continue assistindo para ver a condição especial de quem fez o teste.</span></div>
+    </div>`}
+    <div class="vsl-learn">
+      <h2>O que você vai descobrir neste vídeo</h2>
+      <ul>
+        <li>O erro que faz quase toda dieta falhar na segunda semana</li>
+        <li>Como emagrecer em casa, sem passar fome e sem academia</li>
+        <li>O plano de 28 dias ${pf ? `montado para o perfil ${pf}` : "que cabe na sua rotina"}</li>
+      </ul>
+    </div>
+    ${fezQuiz ? `<div class="vsl-result">
+      <h2>Seu resultado no teste</h2>
+      <div class="vr-grid">
+        ${pf ? `<div><span>Perfil</span><b>${pf}</b></div>` : ""}
+        ${metaTxt ? `<div><span>Sua meta</span><b>${metaTxt}</b></div>` : ""}
+        <div><span>Seu plano</span><b>${mods.length} partes, feitas para você</b></div>
+      </div>
+    </div>` : ""}`;
   if (usaMp4) {
     window.VSLPlayer.montar($("#vslOwn"), {
       src: C.vslMp4, poster: C.vslCapa || "",
@@ -205,6 +232,7 @@
     const d = $("#depois");
     if (!d.hidden) return;
     d.hidden = false;
+    const tz = $("#vslTeaser"); if (tz) tz.hidden = true;
     try { sessionStorage.setItem("cl28_revelado", "1"); } catch (e) {}
     track("OfferRevealed");
     initDepois();
