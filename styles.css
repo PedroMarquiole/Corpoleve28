@@ -530,3 +530,25 @@ button, a, input[type=range], .spot { touch-action: manipulation; -webkit-tap-hi
 .vo-ouvir[hidden], .vo-pausa[hidden], .vo-retomar[hidden], .vo-erro[hidden] { display: none; }
 @keyframes voPulso { 50% { box-shadow: 0 0 0 4.4cqw rgba(160,40,95,.12); } }
 @media (prefers-reduced-motion: reduce) { .vo-ouvir { animation: none; } }
+
+/* ---------- Área da VSL: persuasão ---------- */
+.vsl-head h1 { font-size: clamp(27px, 7.6vw, 36px); line-height: 1.1; }
+.vsl-head .h1-sub { display: block; font-size: .62em; font-weight: 700; color: var(--champ); margin-top: 6px; letter-spacing: -0.01em; }
+.vsl-cmd { font-size: 14px; font-weight: 700; color: #E2C9E9; margin: 12px 0 16px; padding-left: 26px; position: relative; }
+.vsl-cmd::before { content: ""; position: absolute; left: 0; top: 50%; translate: 0 -50%; width: 18px; height: 18px; border-radius: 50%; background: var(--berry) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 6v10M7 12l5 5 5-5' fill='none' stroke='white' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/70% no-repeat; }
+.vsl-teaser { display: flex; gap: 12px; align-items: center; margin-top: 14px; padding: 14px 16px; border-radius: 16px; border: 1.5px dashed rgba(243,201,139,.6); background: rgba(243,201,139,.08); }
+.vsl-teaser[hidden] { display: none; }
+.vsl-teaser .lock { width: 38px; height: 38px; flex-shrink: 0; border-radius: 12px; background: var(--champ) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%232A1230' stroke-width='2.2' stroke-linecap='round'%3E%3Crect x='5' y='11' width='14' height='10' rx='2'/%3E%3Cpath d='M8 11V8a4 4 0 0 1 8 0v3'/%3E%3C/svg%3E") center/55% no-repeat; }
+.vsl-teaser b { display: block; font-size: 15px; color: #fff; line-height: 1.25; }
+.vsl-teaser span { font-size: 13px; color: #CDBCD2; }
+.vsl-learn, .vsl-result { margin-top: 14px; padding: 16px; border-radius: 16px; background: rgba(255,255,255,.06); }
+.vsl-learn h2, .vsl-result h2 { font-size: 16px; color: #fff; margin-bottom: 10px; }
+.vsl-learn ul { list-style: none; display: grid; gap: 8px; }
+.vsl-learn li { position: relative; padding-left: 26px; font-size: 15px; color: #E9DEEC; }
+.vsl-learn li::before { content: ""; position: absolute; left: 0; top: 4px; width: 16px; height: 16px; border-radius: 50%; background: rgba(243,201,139,.18) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4.5 8.3l2.3 2.3L11.5 6' fill='none' stroke='%23F3C98B' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E") center/100% no-repeat; }
+.vr-grid { display: grid; gap: 8px; }
+.vr-grid div { display: flex; justify-content: space-between; gap: 12px; align-items: baseline; padding: 8px 0; border-top: 1px solid rgba(255,255,255,.1); }
+.vr-grid div:first-child { border-top: 0; padding-top: 0; }
+.vr-grid span { font-size: 13px; color: #CDBCD2; white-space: nowrap; }
+.vr-grid b { font-size: 15px; color: var(--champ); text-align: right; }
+.vsl-teaser span { display: block; line-height: 1.35; margin-top: 2px; }
