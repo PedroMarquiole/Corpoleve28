@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Corpo Leve 28 | Seu plano para emagrecer</title>
+  <meta name="description" content="Teste de 1 minuto que monta um plano de 28 dias para emagrecer em casa, sem passar fome." />
+  <meta name="theme-color" content="#2A1230" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar" id="topbar">
+    <button class="back" id="back" aria-label="Voltar" hidden>
+      <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
+    <div class="brand">Corpo Leve <span>28</span></div>
+    <div class="count" id="count"></div>
+    <div class="progress" aria-hidden="true"><div class="progress-fill" id="progress"></div></div>
+  </header>
+
+  <main id="app">
+    <section class="screen active" id="intro">
+      <div class="hero">
+        <h1>Cansada de se sentir gorda e não conseguir emagrecer?</h1>
+        <p class="lead">Faça o teste de 1 minuto e receba um plano para emagrecer em casa, sem passar fome, feito para o seu corpo.</p>
+        <div class="hero-figure">
+          <div class="figure" id="heroFigure"></div>
+          <p class="tap-hint">Toque onde a gordura mais te incomoda</p>
+        </div>
+        <button class="btn btn-main" data-start>Quero meu plano para emagrecer</button>
+        <p class="micro">Grátis e sem cadastro. Leva menos de 1 minuto.</p>
+        <ul class="gets" aria-label="O que você recebe no final">
+          <li>Seu perfil</li><li>Sua meta de peso</li><li>Seu plano de 28 dias</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="screen" id="quiz" aria-live="polite"></section>
+    <section class="screen" id="resultado"></section>
+  </main>
+
+  <script src="config.js"></script>
+  <script src="quiz.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
