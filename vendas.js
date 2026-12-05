@@ -256,13 +256,32 @@
     const el = document.createElement("div");
     el.className = "exit-pop"; el.hidden = true;
     el.setAttribute("role", "dialog"); el.setAttribute("aria-modal", "true"); el.setAttribute("aria-labelledby", "epTitulo");
+    // Dados do teste dela: meta, data e o sonho que ela escolheu
+    let metaKg = 0, metaData = "", sonhoFrase = "";
+    if (fezQuiz && answers.peso && answers.meta && answers.meta < answers.peso) {
+      metaKg = answers.meta;
+      const sem = Math.max(4, Math.ceil((answers.peso - answers.meta) / (answers.peso * 0.0105)));
+      metaData = new Date(Date.now() + sem * 7 * 864e5).toLocaleDateString("pt-BR", sem > 40 ? { day: "numeric", month: "long", year: "numeric" } : { day: "numeric", month: "long" });
+    }
+    const passoSonho = STEPS.find(st => st.id === "sonho");
+    const opSonho = passoSonho && passoSonho.options.find(o => o.label === (answers.sonho || [])[0]);
+    if (opSonho && opSonho.frase) sonhoFrase = opSonho.frase;
+    const precoNum = parseFloat(String(C.precoPor).replace(".", "").replace(",", ".")) || 0;
+    const porDia = precoNum ? (Math.ceil(precoNum / 28 * 100) / 100).toFixed(2).replace(".", ",") : "";
+    const titulo = metaKg
+      ? `${nome ? nome + ", você" : "Você"} está a um passo <span>dos ${metaKg} kg</span>`
+      : `O seu plano de 28 dias <span>está a um passo</span>`;
+    const apoio = sonhoFrase && metaData
+      ? `Imagine, em ${metaData}, ${sonhoFrase}. O seu plano para chegar lá já está pronto.`
+      : fezQuiz ? "O seu plano foi montado com as suas respostas do teste. Não deixe para segunda-feira."
+                : "Emagreça em casa, sem passar fome, com um plano simples para cada um dos 28 dias.";
     el.innerHTML = `
       <div class="ep-card">
         <button class="ep-x" aria-label="Fechar">×</button>
         <div class="ep-top">
           <span class="ep-pill">${nome ? nome + ", espere!" : "Espere!"}</span>
-          <h2 id="epTitulo">O seu plano de 28 dias <span>já está pronto</span></h2>
-          <p>${fezQuiz ? "Ele foi montado com as suas respostas do teste. Não deixe para segunda-feira." : "Comece hoje o plano completo para emagrecer em casa, sem passar fome."}</p>
+          <h2 id="epTitulo">${titulo}</h2>
+          <p>${apoio}</p>
         </div>
         <div class="ep-body">
           <ul>
@@ -270,9 +289,10 @@
             <li>Treinos de 10 a 20 minutos, em casa</li>
             <li>Plano dia a dia, direto no celular</li>
           </ul>
-          <div class="ep-price"><div><small>De <s>R$ ${total}</s> por</small><b>R$ ${C.precoPor}</b></div><span class="ep-seal">${C.garantiaDias} dias de<br>garantia</span></div>
-          <a class="btn btn-buy ep-buy" href="#">Quero meu plano agora<small>${formaPagamento}</small></a>
-          <button class="ep-no">Agora não</button>
+          <div class="ep-price"><div><small>De <s>R$ ${total}</s> por</small><b>R$ ${C.precoPor}</b>${porDia ? `<em>menos de R$ ${porDia} por dia</em>` : ""}</div><span class="ep-seal">${C.garantiaDias} dias de<br>garantia</span></div>
+          <p class="ep-risco"><b>Risco zero:</b> ${C.garantiaDias} dias para testar. Não gostou, devolvemos 100% do valor.</p>
+          <a class="btn btn-buy ep-buy" href="#">Sim, quero começar hoje<small>${formaPagamento}</small></a>
+          <button class="ep-no">Prefiro deixar para depois</button>
         </div>
       </div>`;
     document.body.append(el);

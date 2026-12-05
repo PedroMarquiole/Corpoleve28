@@ -578,3 +578,6 @@ body.ep-aberto { overflow: hidden; }
 .ep-buy { font-size: 17px; }
 .ep-no { border: 0; background: none; color: var(--soft); font-size: 14px; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; padding: 4px; }
 @media (prefers-reduced-motion: reduce) { .exit-pop, .ep-card { transition: none; } }
+.ep-price em { display: block; font-style: normal; font-size: 13px; font-weight: 700; color: var(--sage); margin-top: 4px; }
+.ep-risco { margin: -2px 0 0; font-size: 13px; color: var(--soft); text-align: center; }
+.ep-risco b { color: var(--ink); }
