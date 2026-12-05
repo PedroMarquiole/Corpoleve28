@@ -243,6 +243,74 @@
   // Vídeo de fora (Vturb/YouTube): conta a partir da abertura da página. Player próprio ou animado: conta o tempo do vídeo.
   else if (!usaMp4 && !usaAnimada) setTimeout(revelar, C.vslDelaySegundos * 1000);
 
+  // ---------- Pop-up de saída ----------
+  // Aparece uma vez por visita quando a pessoa mostra que vai sair:
+  // no computador, o mouse sobe para a aba ou a barra de endereço;
+  // no celular, uma rolagem rápida para cima depois de ter descido a página.
+  // Não prende a pessoa: ela fecha quando quiser (exigência do Meta para páginas de anúncio).
+  (function popupSaida() {
+    const CHAVE = "cl28_saida", ESPERA_MS = 8000, inicio = Date.now();
+    let mostrou = false;
+    try { mostrou = sessionStorage.getItem(CHAVE) === "1"; } catch (e) {}
+    if (mostrou) return;
+    const el = document.createElement("div");
+    el.className = "exit-pop"; el.hidden = true;
+    el.setAttribute("role", "dialog"); el.setAttribute("aria-modal", "true"); el.setAttribute("aria-labelledby", "epTitulo");
+    el.innerHTML = `
+      <div class="ep-card">
+        <button class="ep-x" aria-label="Fechar">×</button>
+        <div class="ep-top">
+          <span class="ep-pill">${nome ? nome + ", espere!" : "Espere!"}</span>
+          <h2 id="epTitulo">O seu plano de 28 dias <span>já está pronto</span></h2>
+          <p>${fezQuiz ? "Ele foi montado com as suas respostas do teste. Não deixe para segunda-feira." : "Comece hoje o plano completo para emagrecer em casa, sem passar fome."}</p>
+        </div>
+        <div class="ep-body">
+          <ul>
+            <li>Cardápio para emagrecer sem passar fome</li>
+            <li>Treinos de 10 a 20 minutos, em casa</li>
+            <li>Plano dia a dia, direto no celular</li>
+          </ul>
+          <div class="ep-price"><div><small>De <s>R$ ${total}</s> por</small><b>R$ ${C.precoPor}</b></div><span class="ep-seal">${C.garantiaDias} dias de<br>garantia</span></div>
+          <a class="btn btn-buy ep-buy" href="#">Quero meu plano agora<small>${formaPagamento}</small></a>
+          <button class="ep-no">Agora não</button>
+        </div>
+      </div>`;
+    document.body.append(el);
+    const buy = el.querySelector(".ep-buy");
+    buy.href = checkoutUrl();
+    buy.addEventListener("click", () => { track("ExitPopupCompra"); window.fbq && fbq("track", "InitiateCheckout"); });
+    function abrir(origem) {
+      if (mostrou || Date.now() - inicio < ESPERA_MS) return;
+      mostrou = true;
+      try { sessionStorage.setItem(CHAVE, "1"); } catch (e) {}
+      el.hidden = false; document.body.classList.add("ep-aberto");
+      requestAnimationFrame(() => el.classList.add("on"));
+      track("ExitPopup", { origem });
+      setTimeout(() => buy.focus({ preventScroll: true }), 50);
+    }
+    function fechar() {
+      el.classList.remove("on"); document.body.classList.remove("ep-aberto");
+      setTimeout(() => { el.hidden = true; }, 250);
+    }
+    el.querySelector(".ep-x").addEventListener("click", fechar);
+    el.querySelector(".ep-no").addEventListener("click", fechar);
+    el.addEventListener("click", e => { if (e.target === el) fechar(); });
+    document.addEventListener("keydown", e => { if (e.key === "Escape" && !el.hidden) fechar(); });
+    // Quem já clicou em comprar não vê o pop-up
+    document.addEventListener("click", e => { if (e.target.closest("[data-checkout]")) mostrou = true; });
+    // Computador: o mouse sai pela parte de cima da janela
+    document.addEventListener("mouseout", e => { if (!e.relatedTarget && e.clientY <= 0) abrir("mouse"); });
+    // Celular: rolagem rápida para cima depois de ter descido
+    let ultY = window.scrollY, ultT = performance.now(), maxY = 0;
+    window.addEventListener("scroll", () => {
+      const y = window.scrollY, t = performance.now();
+      maxY = Math.max(maxY, y);
+      const vel = (ultY - y) / Math.max(1, t - ultT);   // px por ms, positivo = subindo
+      if (maxY > 600 && vel > 2 && y < maxY - 300) abrir("rolagem");
+      ultY = y; ultT = t;
+    }, { passive: true });
+  })();
+
   function initDepois() {
     document.querySelectorAll("[data-checkout]").forEach(a => {
       a.href = checkoutUrl();
