@@ -36,7 +36,7 @@ window.FUNIL_CONFIG = {
   contatoUrl: "",
 
   webhookLead: "", // opcional: URL p/ receber as respostas do quiz (POST JSON)
-  pixelMeta: "", // opcional: ID do Pixel do Meta
+  pixelMeta: "1425833215921005", // Pixel do Meta (a compra é registrada pela Cakto)
 
   // Depoimentos: substitua SOMENTE por depoimentos reais e autorizados
   depoimentos: [

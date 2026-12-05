@@ -328,7 +328,7 @@
     $("#progress").style.width = "100%";
     $("#back").hidden = true; $("#count").textContent = "";
     if (!fromHistory) pushHist("res");
-    if (!finished) { track("QuizComplete"); sendLead(); }
+    if (!finished) { track("QuizComplete"); window.fbq && window.fbq("track", "Lead"); sendLead(); }
     finished = true;
 
     const { altura, peso, meta } = answers;
