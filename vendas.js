@@ -80,7 +80,7 @@
     <div class="vsl-head">
       ${pf ? `<p class="kicker">Seu perfil: ${pf}</p>` : ""}
       <h1>${nome ? nome + ", veja" : "Veja"} por que você não emagrece <span class="h1-sub">(e como mudar isso em 28 dias)</span></h1>
-      <p class="vsl-cmd">Assista até o final: o seu plano aparece logo abaixo do vídeo.</p>
+      <p class="vsl-cmd">${C.vslDelaySegundos ? "Assista até o final: o seu plano aparece logo abaixo do vídeo." : "Assista ao vídeo e veja o seu plano logo abaixo."}</p>
     </div>
     <div class="vsl ${C.vslFormato === "horizontal" ? "h" : "v"}">${vslHtml()}</div>
     <p class="vsl-note">${usaAnimada ? "Toque no vídeo para pausar. Leva menos de 4 minutos." : "Vídeo curto, menos de 4 minutos. Ligue o som do celular."}</p>

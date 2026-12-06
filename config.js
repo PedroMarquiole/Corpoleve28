@@ -28,7 +28,7 @@ window.FUNIL_CONFIG = {
   vslFormato: "vertical", // "vertical" (9:16) ou "horizontal" (16:9)
   // Segundos até a oferta aparecer abaixo do vídeo (0 = aparece na hora).
   // Ajuste para o momento do vídeo em que você fala o preço.
-  vslDelaySegundos: 172, // R$ 19,90 aparece em 2:52 no vídeo
+  vslDelaySegundos: 0, // 0 = oferta aparece na hora, abaixo do vídeo (antes: 172, quando o preço é falado)
 
   // Links do rodapé da página de vendas (o Meta exige política de privacidade). Vazio = não aparece.
   termosUrl: "termos",
