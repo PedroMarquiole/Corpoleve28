@@ -15,8 +15,13 @@
   <meta property="og:image" content="https://corpoleve-iota.vercel.app/og.jpg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <!-- Fonte sem bloquear a primeira pintura da tela -->
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" /></noscript>
   <link rel="stylesheet" href="styles.css" />
+  <!-- Utmify: captura de UTMs (script oficial) -->
+  <script src="https://cdn.utmify.com.br/scripts/utms/latest.js" data-utmify-prevent-xcod-sck data-utmify-prevent-subids async defer></script>
 </head>
 <body>
   <header class="topbar" id="topbar">
@@ -31,11 +36,11 @@
   <main id="app">
     <section class="screen active" id="intro">
       <div class="hero">
-        <h1>Cansada de se sentir gorda e não conseguir emagrecer?</h1>
-        <p class="lead">Faça o teste de 1 minuto e receba um plano para emagrecer em casa, sem passar fome, feito para o seu corpo.</p>
+        <h1>Quer emagrecer em casa sem passar fome?</h1>
+        <p class="lead">Faça o teste de 1 minuto e receba um plano de 28 dias para emagrecer em casa, sem passar fome e sem academia.</p>
         <div class="hero-figure">
           <div class="figure" id="heroFigure"></div>
-          <p class="tap-hint">Toque onde a gordura mais te incomoda</p>
+          <p class="tap-hint">Toque na área que você quer trabalhar</p>
         </div>
         <button class="btn btn-main" data-start>Quero meu plano para emagrecer</button>
         <p class="micro">Grátis e sem cadastro. Leva menos de 1 minuto.</p>
@@ -50,6 +55,7 @@
   </main>
 
   <script src="config.js"></script>
+  <script src="tracking.js"></script>
   <script src="quiz.js"></script>
   <script src="app.js"></script>
 </body>

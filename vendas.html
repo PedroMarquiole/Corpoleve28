@@ -15,8 +15,13 @@
   <meta property="og:image" content="https://corpoleve-iota.vercel.app/og.jpg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <!-- Fonte sem bloquear a primeira pintura da tela -->
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" /></noscript>
   <link rel="stylesheet" href="styles.css" />
+  <!-- Utmify: captura de UTMs (script oficial) -->
+  <script src="https://cdn.utmify.com.br/scripts/utms/latest.js" data-utmify-prevent-xcod-sck data-utmify-prevent-subids async defer></script>
 </head>
 <body class="vendas">
   <header class="topbar">
@@ -25,16 +30,64 @@
   </header>
 
   <main id="app">
+    <!-- Versão fixa da oferta: aparece mesmo sem JavaScript (ou com ele lento).
+         O vendas.js troca este bloco pela versão personalizada. Mantenha o link igual ao checkoutUrl do config.js. -->
+    <div id="estatico">
+      <section id="topo-fixo" class="topo-fixo">
+        <div class="vsl-head">
+          <h1>Veja como emagrecer em casa, sem passar fome <span class="h1-sub">(o plano de 28 dias)</span></h1>
+          <p class="vsl-cmd">Assista ao vídeo e veja o seu plano logo abaixo.</p>
+        </div>
+        <div class="vsl v"><video src="vsl.mp4" poster="capa-vsl.webp" controls playsinline preload="none"></video></div>
+        <a class="btn btn-buy vsl-buy" href="https://pay.cakto.com.br/afwjbbg_1411334" data-checkout>Quero meu plano</a>
+      </section>
+      <div class="offer">
+        <h2>O seu plano completo</h2>
+        <p class="for">Tudo o que você precisa para os próximos 28 dias</p>
+        <ul class="offer-list">
+          <li><div><b>Protocolo Corpo Leve 28</b><p>O passo a passo de cada um dos 28 dias</p></div><span class="v">R$ 27</span></li>
+          <li><div><b>Cardápio Emagrecedor</b><p>Refeições simples, com comida de mercado, sem passar fome</p></div><span class="v">R$ 17</span></li>
+          <li><div><b>Barriga Seca</b><p>Treino de 12 minutos e cardápio focados na região da barriga</p></div><span class="v">R$ 12</span></li>
+          <li><div><b>Adeus Papada</b><p>5 minutos de exercícios para o rosto e o pescoço</p></div><span class="v">R$ 12</span></li>
+          <li><div><b>Pernas Leves</b><p>Exercícios para aliviar pernas pesadas, com vasinhos ou varizes</p></div><span class="v">R$ 12</span></li>
+          <li><div><b>SOS Fome Emocional</b><p>O que fazer quando bate a vontade de doce, e 30 receitas</p></div><span class="v">R$ 9</span></li>
+          <li><div><b>Grupo de acompanhamento</b><p>Tire dúvidas e siga junto com outras alunas</p></div><span class="v">R$ 17</span></li>
+        </ul>
+        <div class="price">
+          <div class="de">Valor total: <s>R$ 106,00</s></div>
+          <div class="por">R$ 19,90</div>
+          <div class="parc">Pagamento único, no Pix ou no cartão</div>
+          <div class="per-day">Menos de R$ 0,72 por dia de plano</div>
+        </div>
+        <a class="btn btn-buy" href="https://pay.cakto.com.br/afwjbbg_1411334" data-checkout>Quero meu plano agora<small>Acesso imediato no seu e-mail</small></a>
+        <div class="trust"><span>Compra segura</span><span>Acesso pelo celular</span><span>Garantia de 7 dias</span></div>
+      </div>
+      <section class="sec">
+        <h2>Como funcionam os 28 dias</h2>
+        <ol class="phases">
+          <li><span>Semana 1</span><div><h3>Arrancada</h3><p>Cardápio emagrecedor e hábitos simples para começar bem, sem passar fome.</p></div></li>
+          <li><span>Semana 2</span><div><h3>Queima</h3><p>Treinos curtos em casa e ajustes na alimentação para manter o ritmo.</p></div></li>
+          <li><span>Semana 3</span><div><h3>Firmeza</h3><p>Treinos localizados para barriga, papada e pernas.</p></div></li>
+          <li><span>Semana 4</span><div><h3>Manutenção</h3><p>Tudo vira hábito, para você manter o que conquistou.</p></div></li>
+        </ol>
+      </section>
+      <section class="block guarantee">
+        <div class="seal"><strong>7</strong><span>dias de garantia</span></div>
+        <div><h3>Risco zero</h3><p>Siga o plano por 7 dias. Se não gostar, você pede o reembolso e recebe 100% de volta.</p></div>
+      </section>
+      <a class="btn btn-buy" href="https://pay.cakto.com.br/afwjbbg_1411334" data-checkout>Começar meu plano hoje<small>R$ 19,90, pagamento único</small></a>
+      <p class="disclaimer">Resultados variam de pessoa para pessoa e dependem de seguir cada etapa. Este conteúdo não substitui acompanhamento médico ou nutricional. Este site não faz parte do Facebook nem da Meta.</p>
+      <footer class="foot"><a href="termos">Termos de uso</a><a href="privacidade">Política de privacidade</a></footer>
+    </div>
     <section id="topo"></section>
     <div id="depois" class="after-vsl" hidden></div>
   </main>
 
-  <div class="sticky-buy" id="sticky"><a class="btn btn-buy" href="#" data-checkout>Quero meu plano</a></div>
+  <div class="sticky-buy" id="sticky"><a class="btn btn-buy" href="https://pay.cakto.com.br/afwjbbg_1411334" data-checkout>Quero meu plano</a></div>
 
   <script src="config.js"></script>
+  <script src="tracking.js"></script>
   <script src="quiz.js"></script>
-  <script src="vsl-legendas.js"></script>
-  <script src="vsl-animada.js"></script>
   <script src="vsl-player.js"></script>
   <script src="vendas.js"></script>
 </body>

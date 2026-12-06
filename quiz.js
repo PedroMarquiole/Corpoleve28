@@ -5,7 +5,7 @@
 window.MODULOS = {
   base:     { nome: "Protocolo Corpo Leve 28", desc: "O passo a passo de cada um dos 28 dias", valor: 27, emoji: "📘", fixo: true },
   cardapio: { nome: "Cardápio Emagrecedor", desc: "Refeições simples, com comida de mercado, sem passar fome", valor: 17, emoji: "🥗", fixo: true },
-  barriga:  { nome: "Barriga Seca", desc: "Treino de 12 minutos e cardápio focados na gordura da barriga", valor: 12, emoji: "🔥" },
+  barriga:  { nome: "Barriga Seca", desc: "Treino de 12 minutos e cardápio focados na região da barriga", valor: 12, emoji: "🔥" },
   papada:   { nome: "Adeus Papada", desc: "5 minutos de exercícios para o rosto e o pescoço", valor: 12, emoji: "🌙" },
   pernas:   { nome: "Pernas Leves", desc: "Exercícios para aliviar pernas pesadas, com vasinhos ou varizes", valor: 12, emoji: "🦵" },
   bracos:   { nome: "Braços Firmes", desc: "Tonificação sem peso, para o \"tchauzinho\"", valor: 9, emoji: "💪" },
@@ -33,20 +33,20 @@ window.ZONAS = [
 window.QUIZ_STEPS = [
   {
     id: "areas", type: "bodymap",
-    title: "Onde a gordura mais te incomoda?",
+    title: "Quais áreas você quer trabalhar primeiro?",
     subtitle: "Toque em quantas quiser. O seu plano vai focar exatamente nessas áreas.",
   },
   {
     id: "problemas", type: "multi",
-    title: "E o que o peso a mais já está te tirando?",
+    title: "O que você quer conquistar com o seu plano?",
     subtitle: "Marque tudo o que é verdade para você. Só você vê.",
     options: [
-      { label: "Evito aparecer em fotos" },
-      { label: "Não uso as roupas que gosto" },
-      { label: "Tenho vergonha do meu corpo" },
-      { label: "Pernas pesadas, com vasinhos ou varizes", mod: "pernas" },
-      { label: "Dor nos joelhos ou nas costas", mod: "joelhos" },
-      { label: "Cansaço e falta de fôlego", mod: "energia" },
+      { label: "Aparecer nas fotos com confiança" },
+      { label: "Voltar a usar as roupas que gosto" },
+      { label: "Me sentir bem com o meu corpo" },
+      { label: "Pernas mais leves no fim do dia", mod: "pernas" },
+      { label: "Treinar sem forçar joelhos e costas", mod: "joelhos" },
+      { label: "Mais disposição no dia a dia", mod: "energia" },
     ],
   },
   {
@@ -73,14 +73,14 @@ window.QUIZ_STEPS = [
       { label: "Não sei por onde começar" },
     ],
   },
-  { id: "medidas", type: "medidas", title: "Agora, o seu peso", subtitle: "Leva 5 segundos. Com isso calculamos a sua meta e a data em que você pode chegar lá." },
+  { id: "medidas", type: "medidas", title: "Agora, o seu peso", subtitle: "Leva 5 segundos. Com isso calculamos uma meta saudável para você." },
   {
     id: "sonho", type: "single",
     title: "{nome}, qual é a primeira coisa que você vai fazer quando emagrecer?",
     options: [
       { label: "Usar aquele vestido guardado no armário", frase: "vestir aquele vestido guardado no armário" },
-      { label: "Ir à praia sem me esconder", frase: "ir à praia sem se esconder" },
-      { label: "Tirar fotos sem vergonha", frase: "aparecer nas fotos com orgulho" },
+      { label: "Curtir a praia à vontade", frase: "curtir a praia à vontade" },
+      { label: "Tirar fotos com confiança", frase: "aparecer nas fotos com confiança" },
       { label: "Me sentir desejada de novo", frase: "se sentir desejada de novo" },
       { label: "Ter disposição para brincar com meus filhos", frase: "ter disposição para brincar com seus filhos" },
     ],
@@ -90,8 +90,8 @@ window.QUIZ_STEPS = [
 
 // Perfis do resultado (mostrados na página do plano)
 window.PERFIS = {
-  "Fome Emocional": "Você não come só por fome, come por emoção. Ansiedade e vontade de doce fazem você comer sem perceber, e essa gordura vai direto para a barriga.",
-  "Efeito Sanfona": "Você já emagreceu antes, mas o peso sempre volta. Dietas radicais fazem o corpo economizar energia e recuperar os quilos assim que você para.",
-  "Rotina Corrida": "Sua rotina não deixa espaço para você. A alimentação fica para depois, o corpo fica parado, e os quilos vão se acumulando.",
-  "Gordura Acumulada": "Os quilos foram chegando aos poucos e hoje pesam no corpo e na autoestima. Você precisa de um caminho simples, passo a passo, para emagrecer de vez.",
+  "Fome Emocional": "Ansiedade e vontade de doce costumam guiar as suas escolhas. O seu plano traz estratégias simples para a fome emocional, sem proibições.",
+  "Efeito Sanfona": "Você contou que o peso costuma voltar depois das dietas. O seu plano foca em hábitos que cabem na rotina, para o resultado durar.",
+  "Rotina Corrida": "Com a rotina corrida, cuidar de si fica para depois. O seu plano usa refeições práticas e treinos de 10 a 20 minutos.",
+  "Passo a Passo": "Você quer um caminho simples e constante para emagrecer, um passo de cada vez.",
 };
