@@ -165,7 +165,7 @@
   const porque = tentou.length
     ? `<p>Você me contou que já tentou ${lista(tentou.map(t => t.toLowerCase()))}. E mesmo assim o corpo não respondeu como deveria.</p>
        <p>Não foi falta de força de vontade. Nenhuma dessas estratégias olha para o corpo inteiro. Dieta restritiva desacelera o metabolismo. Chá e shake tiram água por alguns dias e o peso volta. Treino pesado machuca o joelho e faz você desistir na segunda semana.</p>`
-    : `<p>${fezQuiz ? "Você me contou que ainda não tentou nada sério, e isso é uma vantagem: seu corpo vai responder sem os vícios de anos de dieta." : "A maioria das mulheres já tentou dieta restritiva, chá, shake e academia. E o corpo não respondeu."}</p>
+    : `<p>${fezQuiz && answers.tentou ? "Você me contou que ainda não tentou nada sério, e isso é uma vantagem: seu corpo vai responder sem os vícios de anos de dieta." : "A maioria das mulheres já tentou dieta restritiva, chá, shake e academia. E o corpo não respondeu."}</p>
        <p>O motivo é simples: essas estratégias olham só para a balança. Dieta restritiva desacelera o metabolismo, chá tira água por alguns dias, treino pesado machuca e faz desistir.</p>`;
 
   $("#depois").innerHTML = `

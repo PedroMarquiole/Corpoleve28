@@ -610,3 +610,7 @@ body.vendas .btn-buy:active { animation: none; transform: scale(.98); }
 /* Botão de compra logo abaixo do vídeo */
 .vsl-buy { display: block; margin: 14px auto 0; max-width: 420px; }
 .vsl-buy[hidden] { display: none; }
+
+/* Mensagem de destaque acima da pergunta (ex.: depois das primeiras respostas) */
+.q-lead { background: var(--berry-soft); border-left: 4px solid var(--berry); border-radius: 14px; padding: 12px 14px; margin-bottom: 16px; font-size: 15px; line-height: 1.45; color: var(--ink, #1E1424); }
+.q-lead b { color: var(--berry-2); }

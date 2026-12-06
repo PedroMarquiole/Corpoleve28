@@ -28,67 +28,52 @@ window.ZONAS = [
 
 // ============================================================
 //  PASSOS — tipos: nome | single | multi | bodymap | scale | info | medidas | loading
-//  {nome} é trocado pelo nome da cliente.
+//  {nome} é trocado pelo nome da cliente. lead = mensagem em destaque acima da pergunta.
 // ============================================================
 window.QUIZ_STEPS = [
   {
     id: "areas", type: "bodymap",
     title: "Onde a gordura mais te incomoda?",
-    subtitle: "Toque em quantas quiser. Cada área vira uma parte do seu plano.",
+    subtitle: "Toque em quantas quiser. O seu plano vai focar exatamente nessas áreas.",
   },
   {
-    id: "sintomas", type: "multi",
-    title: "O que o peso a mais já está causando no seu corpo?",
-    subtitle: "Marque tudo o que você sente.",
-    options: [
-      { label: "Barriga que não diminui", mod: "barriga" },
-      { label: "Pernas pesadas, com vasinhos ou varizes", mod: "pernas" },
-      { label: "Papada aparecendo nas fotos", mod: "papada" },
-      { label: "Dor nos joelhos ou nas costas", mod: "joelhos" },
-      { label: "Falta de fôlego e cansaço", mod: "energia" },
-      { label: "Roupas que não servem mais" },
-    ],
-  },
-  {
-    id: "autoestima", type: "multi",
-    title: "O que se sentir gorda já te fez deixar de viver?",
-    subtitle: "Só você vê estas respostas.",
+    id: "problemas", type: "multi",
+    title: "E o que o peso a mais já está te tirando?",
+    subtitle: "Marque tudo o que é verdade para você. Só você vê.",
     options: [
       { label: "Evito aparecer em fotos" },
       { label: "Não uso as roupas que gosto" },
-      { label: "Fujo de praia e piscina" },
-      { label: "Me sinto insegura na intimidade" },
       { label: "Tenho vergonha do meu corpo" },
+      { label: "Pernas pesadas, com vasinhos ou varizes", mod: "pernas" },
+      { label: "Dor nos joelhos ou nas costas", mod: "joelhos" },
+      { label: "Cansaço e falta de fôlego", mod: "energia" },
     ],
   },
   {
-    id: "info1", type: "info",
-    title: "A culpa não é sua. Mas cada quilo a mais cobra um preço.",
-    text: "O excesso de peso pressiona as veias das pernas, acumula gordura na barriga e no pescoço e pesa nos joelhos, todos os dias. E quanto mais tempo passa, mais difícil fica emagrecer.<br><br><b>Dieta da moda não resolve.</b> Faltam poucas perguntas para o seu plano de emagrecimento ficar pronto.",
-    cta: "Continuar",
-  },
-  { id: "nome", type: "nome", title: "Como você gosta de ser chamada?", subtitle: "Seu plano vai ser montado no seu nome." },
-  {
-    id: "tentou", type: "multi",
-    title: "{nome}, o que você já tentou para emagrecer e não funcionou?",
-    options: [
-      { label: "Dietas restritivas" }, { label: "Remédios ou fórmulas" },
-      { label: "Chás e shakes" }, { label: "Academia" },
-      { label: "Jejum" }, { label: "Nunca tentei nada sério" },
-    ],
+    id: "nome", type: "nome",
+    // Mensagem logo depois das primeiras respostas: mostra que ela foi ouvida e que tem solução
+    lead: answers => {
+      const curto = { papada: "papada", bracos: "braços", barriga: "barriga", culote: "culote", pernas: "pernas" };
+      const z = (answers.areas || []).map(id => curto[id]).filter(Boolean);
+      const lista = z.length > 1 ? z.slice(0, -1).join(", ") + " e " + z[z.length - 1] : z[0];
+      return `<b>${lista ? "Anotado: " + lista + " entram no seu plano." : "Anotado."}</b> E não é falta de força de vontade: o que faltou até hoje foi um plano feito para o seu corpo.`;
+    },
+    title: "Como você gosta de ser chamada?",
+    subtitle: "O seu plano vai ser montado no seu nome.",
   },
   {
     id: "obstaculo", type: "single",
-    title: "O que mais te impede de emagrecer hoje?",
+    title: "{nome}, o que mais te impede de emagrecer hoje?",
+    subtitle: "Seja sincera: é isso que define o seu perfil.",
     options: [
       { label: "Vontade de doce, compulsão", mod: "doce" },
       { label: "Como por ansiedade", mod: "doce" },
       { label: "Falta de tempo", mod: "expressa" },
-      { label: "Emagreço e engordo de novo", },
+      { label: "Emagreço e engordo de novo" },
       { label: "Não sei por onde começar" },
     ],
   },
-  { id: "medidas", type: "medidas", title: "Agora, o seu peso", subtitle: "Arraste ou use os botões. Usamos isso para calcular a sua meta." },
+  { id: "medidas", type: "medidas", title: "Agora, o seu peso", subtitle: "Leva 5 segundos. Com isso calculamos a sua meta e a data em que você pode chegar lá." },
   {
     id: "sonho", type: "single",
     title: "{nome}, qual é a primeira coisa que você vai fazer quando emagrecer?",
