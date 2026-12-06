@@ -358,6 +358,8 @@
         <p>${pf.desc}</p>
       </div>
 
+      <a class="btn btn-buy res-cta" href="#" data-vendas>Ver meu plano completo<small>Começa com um vídeo curto</small></a>
+
       <div class="block">
         <h3>Seu IMC: ${imc.toFixed(1).replace(".", ",")}, ${faixa[0].toLowerCase() + faixa.slice(1)}</h3>
         <div class="imc-bar"><div class="imc-pin" style="left:${pin}%">${Quem.length > 12 ? "Você" : Quem}</div></div>

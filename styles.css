@@ -552,3 +552,17 @@ button, a, input[type=range], .spot { touch-action: manipulation; -webkit-tap-hi
 .vr-grid span { font-size: 13px; color: #CDBCD2; white-space: nowrap; }
 .vr-grid b { font-size: 15px; color: var(--champ); text-align: right; }
 .vsl-teaser span { display: block; line-height: 1.35; margin-top: 2px; }
+
+/* Botão do resultado visível sem rolar */
+.res-head h1 { margin-bottom: 12px; }
+.res-cta { margin: 0 0 14px; }
+@media (max-width: 360px), (max-height: 620px) {
+  .res-head h1 { font-size: 25px; margin-bottom: 10px; }
+  .perfil { padding: 18px 18px; }
+  .perfil h2 { font-size: 24px; margin: 8px 0 6px; }
+  .perfil p { font-size: 14px; line-height: 1.45; }
+}
+@media (max-width: 360px), (max-height: 620px) {
+  #app { padding-top: 10px; }
+  .res-cta { padding: 13px 16px; font-size: 16px; margin-bottom: 12px; }
+}
