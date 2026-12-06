@@ -53,7 +53,9 @@
   let saindo = false;
   function aoClicarComprar(e) {
     const a = e.currentTarget;
-    const destino = checkoutUrl();
+    // Mantém o que a Utmify já tiver acrescentado ao link e soma as nossas UTMs por cima
+    let destino = checkoutUrl();
+    try { const atual = new URL(a.href), base = new URL(C.checkoutUrl); if (atual.origin + atual.pathname === base.origin + base.pathname) destino = withUtms(a.href); } catch (err) {}
     a.href = destino;
     const ev = C.eventoCheckout || "InitiateCheckout";
     if (ev === "InitiateCheckout") trackStd("InitiateCheckout", dadosCompra()); else track(ev, dadosCompra());
