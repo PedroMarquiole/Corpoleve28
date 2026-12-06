@@ -8,7 +8,8 @@ Anúncio → `index.html` (capa + quiz de 6 passos + resultado) → `vendas.html
 ## Arquivos
 - `config.js` — preço, checkout, VSL, links do rodapé, pixel, webhook, depoimentos
 - `quiz.js` — perguntas, módulos do plano e zonas do mapa do corpo
-- `app.js` — capa, quiz e resultado
+- `app.js` — capa e quiz
+- `tracking.js` — Pixel do Meta, UTMs e clique de compra (todas as páginas)
 - `vendas.js` — página de vendas personalizada com as respostas do quiz
 - `styles.css` — visual das duas páginas
 - `vsl/roteiro-vsl.md` — roteiro da VSL
