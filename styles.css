@@ -606,3 +606,7 @@ button, a, input[type=range], .spot { touch-action: manipulation; -webkit-tap-hi
 }
 body.vendas .btn-buy { animation: pulsar 1.6s ease-in-out infinite; will-change: transform; }
 body.vendas .btn-buy:active { animation: none; transform: scale(.98); }
+
+/* Botão de compra logo abaixo do vídeo */
+.vsl-buy { display: block; margin: 14px auto 0; max-width: 420px; }
+.vsl-buy[hidden] { display: none; }

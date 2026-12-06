@@ -103,6 +103,7 @@
       <p class="vsl-cmd">${C.vslDelaySegundos ? "Assista até o final: o seu plano aparece logo abaixo do vídeo." : "Assista ao vídeo e veja o seu plano logo abaixo."}</p>`}
     </div>
     <div class="vsl ${C.vslFormato === "horizontal" ? "h" : "v"}">${vslHtml()}</div>
+    <a class="btn btn-buy vsl-buy" href="#" data-checkout id="vslBuy" ${ofertaJaAberta || !C.vslDelaySegundos ? "" : "hidden"}>Quero meu plano por R$ ${C.precoPor}<small>Acesso imediato no seu e-mail</small></a>
     <p class="vsl-note">${usaAnimada ? "Toque no vídeo para pausar. Leva menos de 4 minutos." : "Vídeo curto, menos de 4 minutos. Ligue o som do celular."}</p>
     ${ofertaJaAberta || !C.vslDelaySegundos ? "" : `<div class="vsl-teaser" id="vslTeaser">
       <span class="lock" aria-hidden="true"></span>
@@ -247,6 +248,7 @@
     if (!d.hidden) return;
     d.hidden = false;
     const tz = $("#vslTeaser"); if (tz) tz.hidden = true;
+    const vb = $("#vslBuy"); if (vb) vb.hidden = false;
     try { sessionStorage.setItem("cl28_revelado", "1"); } catch (e) {}
     track("OfferRevealed");
     initDepois();
@@ -264,7 +266,7 @@
     });
     calendario();
     startTimer();
-    const sticky = $("#sticky"), alvos = [...document.querySelectorAll(".offer, #depois > .btn-buy, .vsl")];
+    const sticky = $("#sticky"), alvos = [...document.querySelectorAll(".offer, #depois > .btn-buy, .vsl, #vslBuy")];
     const vis = new Set();
     const upd = () => sticky.classList.toggle("show", !vis.size && window.scrollY > 400);
     const io = new IntersectionObserver(es => { es.forEach(e => e.isIntersecting ? vis.add(e.target) : vis.delete(e.target)); upd(); });
