@@ -71,7 +71,7 @@
     });
     return new Set(Object.keys(MOD).filter(k => s.has(k)));
   }
-  // Os módulos são montados em silêncio durante o quiz e aparecem só no resultado e na oferta
+  // Os módulos são montados em silêncio durante o quiz e aparecem só na página do plano
   function updateTray() { lastMods = computeMods(); }
 
   // ---------- Navegação ----------
@@ -102,7 +102,6 @@
   window.addEventListener("popstate", e => {
     const st = e.state && e.state.cl28;
     if (st === undefined || st === null) return toIntro();
-    if (st === "res") return finish(true);
     idx = Math.min(Math.max(0, st), STEPS.length - 1);
     if (STEPS[idx].type === "loading") idx = Math.max(0, idx - 1);
     lastNext = 0;
@@ -289,101 +288,20 @@
     }
   }
 
-  // ---------- Perfil ----------
-  const has = (id, txt) => (answers[id] || []).some(a => a.includes(txt));
-  const area = id => (answers.areas || []).includes(id);
-  function perfil() {
-    if (has("obstaculo", "doce") || has("obstaculo", "ansiedade"))
-      return { nome: "Fome Emocional", desc: "Você não come só por fome, come por emoção. Ansiedade e vontade de doce fazem você comer sem perceber, e essa gordura vai direto para a barriga." };
-    if (has("obstaculo", "engordo de novo"))
-      return { nome: "Efeito Sanfona", desc: "Você já emagreceu antes, mas o peso sempre volta. Dietas radicais fazem o corpo economizar energia e recuperar os quilos assim que você para." };
-    if (has("obstaculo", "tempo"))
-      return { nome: "Rotina Corrida", desc: "Sua rotina não deixa espaço para você. A alimentação fica para depois, o corpo fica parado, e os quilos vão se acumulando." };
-    return { nome: "Gordura Acumulada", desc: "Os quilos foram chegando aos poucos e hoje pesam no corpo e na autoestima. Você precisa de um caminho simples, passo a passo, para emagrecer de vez." };
-  }
-  function pontos() {
-    const p = [];
-    if (area("barriga") || has("sintomas", "Barriga")) p.push("<b>Barriga:</b> cardápio e treino focados nela desde a primeira semana");
-    if (area("pernas") || has("sintomas", "Pernas")) p.push("<b>Pernas:</b> menos peso e cansaço no fim do dia");
-    if (area("papada") || has("sintomas", "Papada")) p.push("<b>Papada:</b> rosto mais fino conforme os quilos vão embora");
-    if (has("sintomas", "joelhos")) p.push("<b>Joelhos e costas:</b> treinos sem impacto, e cada quilo a menos alivia");
-    if (has("sintomas", "fôlego")) p.push("<b>Disposição:</b> costuma ser a primeira coisa a voltar");
-    if (area("culote") || area("bracos")) p.push("<b>Braços e quadril:</b> mais firmes com treinos curtos");
-    if (!p.length) p.push("<b>Gordura localizada:</b> cardápio e treinos nas áreas que mais incomodam");
-    return [...p.slice(0, 2), "<b>Sem fome e sem academia:</b> de 10 a 20 minutos por dia, em casa"];
-  }
-
-  // ---------- Resultado + Oferta ----------
+  // ---------- Fim do quiz: vai direto para a página do resultado + vídeo ----------
   let finished = false;
-  function finish(fromHistory) {
+  function finish() {
     if (!answers.peso) return toIntro();
     stopLoading();
-    idx = STEPS.length - 1;
     $("#progress").style.width = "100%";
-    $("#back").hidden = true; $("#count").textContent = "";
-    if (!fromHistory) pushHist("res");
-    if (!finished) { track("QuizComplete"); window.fbq && window.fbq("track", "Lead"); sendLead(); }
-    finished = true;
-
-    const { altura, peso, meta } = answers;
-    const imc = peso / Math.pow(altura / 100, 2);
-    const faixa = imc < 18.5 ? "Abaixo do peso" : imc < 25 ? "Peso normal" : imc < 30 ? "Sobrepeso" : imc < 35 ? "Obesidade grau I" : imc < 40 ? "Obesidade grau II" : "Obesidade grau III";
-    const perder = peso - meta;
-    const kg28 = Math.min(perder, +(peso * 0.045).toFixed(1));
-    const semanas = Math.max(4, Math.ceil(perder / (peso * 0.0105)));
-    const longe = semanas > 40;
-    const dataMeta = new Date(Date.now() + semanas * 7 * 864e5).toLocaleDateString("pt-BR", longe ? { day: "numeric", month: "long", year: "numeric" } : { day: "numeric", month: "long" });
-    const pf = perfil();
-    const sonhoStep = STEPS.find(s => s.id === "sonho");
-    const sonhoOpt = sonhoStep && sonhoStep.options.find(o => o.label === (answers.sonho || [])[0]);
-    const quem = nome ? esc(nome) : "você";
-
-    $("#resultado").innerHTML = `
-      <div class="res-head">
-        <h1>${nome ? esc(nome) + ", seu" : "Seu"} resultado está pronto</h1>
-      </div>
-
-      <div class="perfil">
-        <span class="tag">Seu perfil</span>
-        <h2>${pf.nome}</h2>
-        <p>${pf.desc}</p>
-      </div>
-
-      <a class="btn btn-buy res-cta" href="#" data-vendas>Ver meu plano completo<small>Começa com um vídeo curto</small></a>
-
-      <div class="block">
-        <h3>Seu IMC: ${imc.toFixed(1).replace(".", ",")}, ${faixa[0].toLowerCase() + faixa.slice(1)}</h3>
-        <div class="imc-bar" style="--pos:${Math.max(12, Math.min(88, ((imc - 15) / 30) * 100))}%"><div class="imc-pin">${nome && nome.length <= 12 ? esc(nome) : "Você"}</div><div class="imc-dot"></div></div>
-        <div class="imc-legend"><span style="left:0;transform:none">Abaixo</span><span style="left:23%">Normal</span><span style="left:42%">Sobrepeso</span><span style="left:75%">Obesidade</span></div>
-      </div>
-
-      <div class="block proj">
-        <h3>Começando hoje, você pode chegar lá</h3>
-        <div class="proj-stats">
-          <div><strong>-${String(kg28).replace(".", ",")} kg</strong><span>nos primeiros 28 dias*</span></div>
-          <div><strong>${meta} kg</strong><span>em ${dataMeta}</span></div>
-        </div>
-        ${chart(peso, meta, semanas)}
-        ${sonhoOpt ? `<p class="proj-dream">Em ${dataMeta}, ${quem} pode ${sonhoOpt.frase}.</p>` : ""}
-        <p class="proj-urg">Essa data conta a partir de hoje. Cada dia que você adia empurra a sua meta para frente.</p>
-      </div>
-
-      <div class="block">
-        <h3>O que vai mudar</h3>
-        <ul class="points">${pontos().map(t => `<li>${t}</li>`).join("")}</ul>
-      </div>
-
-      <a class="btn btn-buy" href="#" data-vendas>Quero ver o meu plano agora<small>Gratuito para assistir, leva 3 minutos</small></a>
-
-      <p class="disclaimer">*Projeção estimada a partir dos dados informados. Resultados variam de pessoa para pessoa e dependem de seguir cada etapa. Este conteúdo não substitui acompanhamento médico ou nutricional.</p>`;
-
-    show("resultado");
     salvar();
-    document.querySelectorAll("[data-vendas]").forEach(a => {
-      a.href = vendasUrl();
-      a.addEventListener("click", () => track("GoToSalesPage"));
-    });
+    if (!finished) { track("QuizComplete"); window.fbq && window.fbq("track", "Lead"); sendLead(); track("GoToSalesPage"); }
+    finished = true;
+    // pequena pausa para o Pixel enviar o Lead antes de trocar de página
+    setTimeout(() => location.assign(vendasUrl()), 350);
   }
+  // Voltou da página de vendas pelo "voltar" do celular: mostra a capa em vez da tela de carregamento
+  window.addEventListener("pageshow", e => { if (e.persisted && finished) toIntro(); });
 
   // Guarda as respostas para a página de vendas
   function salvar() {
@@ -395,29 +313,6 @@
     const url = new URL(C.vendasUrl || "vendas.html", location.href);
     new URLSearchParams(location.search).forEach((v, k) => url.searchParams.set(k, v));
     return url.toString();
-  }
-
-  function chart(peso, meta, semanas) {
-    const W = 320, H = 160, px = 28, pts = 30;
-    const ys = [...Array(pts)].map((_, i) => peso - (peso - meta) * (1 - Math.pow(1 - i / (pts - 1), 1.7)));
-    const min = meta - 3, max = peso + 3;
-    const x = i => px + (i * (W - px * 2)) / (pts - 1);
-    const y = v => 22 + ((max - v) / (max - min)) * (H - 52);
-    const d = ys.map((v, i) => `${i ? "L" : "M"}${x(i).toFixed(1)},${y(v).toFixed(1)}`).join(" ");
-    const area = `${d} L${x(pts - 1)},${H - 26} L${x(0)},${H - 26} Z`;
-    return `<svg class="chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="De ${peso} kg hoje para ${meta} kg em ${semanas} semanas">
-      <defs><linearGradient id="lg" x1="0" x2="1"><stop offset="0" stop-color="#C9365B"/><stop offset=".55" stop-color="#A0285F"/><stop offset="1" stop-color="#2F9A72"/></linearGradient>
-      <linearGradient id="ag" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#A0285F" stop-opacity=".16"/><stop offset="1" stop-color="#A0285F" stop-opacity="0"/></linearGradient></defs>
-      <path d="${area}" fill="url(#ag)" class="end"/>
-      <line x1="${px}" x2="${W - px}" y1="${H - 26}" y2="${H - 26}" stroke="#E7E2EC"/>
-      <path class="line" d="${d}" fill="none" stroke="url(#lg)" stroke-width="5" stroke-linecap="round"/>
-      <circle cx="${x(0)}" cy="${y(ys[0])}" r="6" fill="#C9365B"/>
-      <text x="${x(0) - 4}" y="${y(ys[0]) - 12}" font-size="13" font-weight="700" fill="#1E1424">${peso} kg</text>
-      <g class="end"><circle cx="${x(pts - 1)}" cy="${y(ys[pts - 1])}" r="8" fill="#2F9A72" stroke="#fff" stroke-width="3"/>
-      <text x="${x(pts - 1)}" y="${y(ys[pts - 1]) - 14}" font-size="13" font-weight="700" fill="#2F9A72" text-anchor="end">${meta} kg</text></g>
-      <text x="${px}" y="${H - 8}" font-size="11" fill="#6E6475">Hoje</text>
-      <text x="${W - px}" y="${H - 8}" font-size="11" fill="#6E6475" text-anchor="end">${semanas} semanas</text>
-    </svg>`;
   }
 
   function sendLead() {
