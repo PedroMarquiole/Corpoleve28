@@ -15,7 +15,7 @@ window.VSLPlayer = (() => {
   function montar(el, opts) {
     el.classList.add("vsl-own");
     el.innerHTML = `
-      <video id="voVideo" playsinline webkit-playsinline muted preload="auto" ${opts.poster ? `poster="${opts.poster}"` : ""}></video>
+      <video id="voVideo" playsinline webkit-playsinline muted preload="metadata" ${opts.poster ? `poster="${opts.poster}"` : ""}></video>
       <div class="vo-prog"><div id="voProg"></div></div>
       <button class="vo-ouvir" id="voOuvir" hidden><span class="vo-ico" aria-hidden="true"></span><b>Seu vídeo já começou</b><small>Toque para ouvir</small></button>
       <button class="vo-pausa" id="voPausa" hidden><span class="vo-play" aria-hidden="true"></span><b>Continuar assistindo</b></button>

@@ -5,12 +5,12 @@
   let idx = 0, nome = "", lastMods = new Set();
   const quizCount = STEPS.filter(s => s.type !== "loading").length;
 
-  // ---------- Pixel (opcional) ----------
-  const track = (ev, data) => window.fbq && window.fbq("trackCustom", ev, data || {});
-  if (C.pixelMeta) {
-    !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
-    fbq("init", C.pixelMeta); fbq("track", "PageView");
-  }
+  // ---------- Rastreamento (tracking.js) ----------
+  const T = window.CL28 || { track() {}, trackStd() {}, withUtms: u => u };
+  const track = T.track;
+  // "QuizIniciado" sai uma vez só, na primeira resposta (não no toque em começar)
+  let iniciou = false;
+  const respondeu = () => { if (!iniciou) { iniciou = true; track("QuizIniciado"); } };
 
   // ---------- Texto personalizado ----------
   function fmt(str) {
@@ -49,12 +49,11 @@
 
   // Hero: tocar numa zona já começa o teste com ela marcada
   $("#heroFigure").innerHTML = bodySVG(new Set(), true);
-  bindSpots($("#heroFigure"), id => { answers.areas = [id]; startQuiz(); });
+  bindSpots($("#heroFigure"), id => { answers.areas = [id]; respondeu(); startQuiz(); });
   document.querySelectorAll("[data-start]").forEach(b => b.addEventListener("click", startQuiz));
 
   function startQuiz() {
     if ($("#quiz").classList.contains("active")) return;
-    track("QuizStart");
     lastMods = computeMods();
     updateTray(false);
     pushHist(idx);
@@ -85,6 +84,7 @@
     const now = Date.now();
     if (now - lastNext < 350) return;
     lastNext = now;
+    respondeu();
     idx++;
     if (idx >= STEPS.length) return finish();
     if (STEPS[idx].type !== "loading") pushHist(idx);
@@ -127,7 +127,7 @@
     $("#count").textContent = step.type === "loading" ? "" : `${idx + 1} de ${quizCount}`;
     q.dataset.lock = "";
     q.classList.remove("step-in"); void q.offsetWidth; q.classList.add("step-in");
-    track("QuizStep", { step: step.id });
+    if (step.type !== "loading") track("QuizEtapa", { etapa: idx + 1, id: step.id, total: quizCount });
     // Reta final: mostra quanto falta para o resultado (menos desistência)
     const faltam = quizCount - idx - 1;
     const nudge = step.type !== "loading" && idx >= quizCount - 3
@@ -188,7 +188,7 @@
           </div>
           <button class="btn btn-main" id="go" ${sel.size ? "" : "disabled"}>${sel.size ? `Continuar com ${sel.size} ${sel.size > 1 ? "áreas" : "área"}` : "Toque em pelo menos uma área"}</button>`;
         const tap = (id, from) => {
-          sel.has(id) ? sel.delete(id) : sel.add(id); answers.areas = [...sel]; updateTray(); draw();
+          sel.has(id) ? sel.delete(id) : sel.add(id); answers.areas = [...sel]; respondeu(); updateTray(); draw();
           if (from === "chip") { const c = q.querySelector(`.zone-chip[data-z="${id}"]`); c && c.focus({ preventScroll: true }); }
         };
         bindSpots(q, tap);
@@ -264,7 +264,7 @@
       const mods = [...computeMods()].filter(m => !MOD[m].fixo);
       const itens = [
         "Analisando o seu corpo",
-        "Calculando quantos quilos você pode perder",
+        "Calculando a sua meta",
         ...mods.slice(0, 3).map(m => `Adicionando ${MOD[m].nome}`),
         "Montando o seu cardápio para emagrecer",
         "Organizando seus 28 dias",
@@ -289,6 +289,10 @@
     }
   }
 
+  function perfilNome() {
+    const o = (answers.obstaculo || [])[0] || "";
+    return /doce|ansiedade/.test(o) ? "Fome Emocional" : /engordo de novo/.test(o) ? "Efeito Sanfona" : /tempo/.test(o) ? "Rotina Corrida" : "Passo a Passo";
+  }
   // ---------- Fim do quiz: vai direto para a página do resultado + vídeo ----------
   let finished = false;
   function finish() {
@@ -296,7 +300,7 @@
     stopLoading();
     $("#progress").style.width = "100%";
     salvar();
-    if (!finished) { track("QuizComplete"); window.fbq && window.fbq("track", "Lead"); sendLead(); track("GoToSalesPage"); }
+    if (!finished) { track("QuizConcluido", { perfil: perfilNome() }); T.trackStd("Lead"); sendLead(); }
     finished = true;
     // pequena pausa para o Pixel enviar o Lead antes de trocar de página
     setTimeout(() => location.assign(vendasUrl()), 350);
@@ -311,9 +315,8 @@
     try { localStorage.setItem("cl28_quiz", dados); } catch (e) {}
   }
   function vendasUrl() {
-    const url = new URL(C.vendasUrl || "vendas.html", location.href);
-    new URLSearchParams(location.search).forEach((v, k) => url.searchParams.set(k, v));
-    return url.toString();
+    // leva as UTMs salvas + os parâmetros atuais da URL
+    return T.withUtms(new URL(C.vendasUrl || "vendas.html", location.href).toString());
   }
 
   function sendLead() {

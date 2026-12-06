@@ -2,11 +2,12 @@
   const C = window.FUNIL_CONFIG, STEPS = window.QUIZ_STEPS, MOD = window.MODULOS, ZONAS = window.ZONAS;
   const $ = (s, el = document) => el.querySelector(s);
   const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-  const track = (ev, data) => window.fbq && window.fbq("trackCustom", ev, data || {});
-  if (C.pixelMeta) {
-    !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
-    fbq("init", C.pixelMeta); fbq("track", "PageView"); fbq("track", "ViewContent");
-  }
+  // Rastreamento (tracking.js): Pixel, UTMs e clique de compra
+  const T = window.CL28 || { track() {}, trackStd() {}, ligarCheckout() {}, checkoutUrl: () => C.checkoutUrl, precoNum: 0 };
+  const track = T.track;
+  T.trackStd("ViewContent", { content_name: "Corpo Leve 28", value: T.precoNum, currency: "BRL" });
+  // A versão sem JavaScript (HTML fixo) sai quando a página personalizada é montada
+  const estatico = document.getElementById("estatico"); if (estatico) estatico.remove();
 
   // ---------- Dados do quiz (se ela passou por ele) ----------
   let dados = null;
@@ -41,7 +42,7 @@
     if (has("obstaculo", "doce") || has("obstaculo", "ansiedade")) return "Fome Emocional";
     if (has("obstaculo", "engordo de novo")) return "Efeito Sanfona";
     if (has("obstaculo", "tempo")) return "Rotina Corrida";
-    return "Gordura Acumulada";
+    return "Passo a Passo";
   }
 
   const mods = computeMods();
@@ -51,7 +52,6 @@
   const rodape = [["termosUrl", "Termos de uso"], ["privacidadeUrl", "Política de privacidade"], ["contatoUrl", "Contato"]]
     .filter(([k]) => C[k]).map(([k, t]) => `<a href="${esc(C[k])}">${t}</a>`).join("");
   const formaPagamento = C.parcelas ? "ou " + esc(C.parcelas) : "Pagamento único, no Pix ou no cartão";
-  const tentou = (answers.tentou || []).filter(t => !t.includes("Nunca"));
   // Só mostra depoimentos preenchidos de verdade (os de exemplo ficam escondidos)
   const depoimentos = (C.depoimentos || []).filter(d => d && d.texto && !/Cole aqui/i.test(d.texto) && !/00 anos/.test(d.nome || ""));
   const lista = arr => arr.length > 1 ? arr.slice(0, -1).join(", ") + " e " + arr[arr.length - 1] : arr[0] || "";
@@ -75,20 +75,17 @@
     const { altura, peso, meta } = answers;
     const imc = peso / Math.pow(altura / 100, 2);
     const faixa = imc < 18.5 ? "abaixo do peso" : imc < 25 ? "peso normal" : imc < 30 ? "sobrepeso" : imc < 35 ? "obesidade grau I" : imc < 40 ? "obesidade grau II" : "obesidade grau III";
-    const kg28 = Math.min(peso - meta, +(peso * 0.045).toFixed(1));
-    const semanas = Math.max(4, Math.ceil((peso - meta) / (peso * 0.0105)));
-    const dataMeta = new Date(Date.now() + semanas * 7 * 864e5).toLocaleDateString("pt-BR", semanas > 40 ? { day: "numeric", month: "long", year: "numeric" } : { day: "numeric", month: "long" });
     resumoHtml = `
     <section class="block resumo">
       <h3>Seu IMC: ${imc.toFixed(1).replace(".", ",")}, ${faixa}</h3>
       <div class="imc-bar" style="--pos:${Math.max(12, Math.min(88, ((imc - 15) / 30) * 100))}%"><div class="imc-pin">${nomeRaw && nomeRaw.length <= 12 ? nome : "Você"}</div><div class="imc-dot"></div></div>
       <div class="imc-legend"><span style="left:0;transform:none">Abaixo</span><span style="left:23%">Normal</span><span style="left:42%">Sobrepeso</span><span style="left:75%">Obesidade</span></div>
       <div class="proj-stats">
-        <div><strong>-${String(kg28).replace(".", ",")} kg</strong><span>nos primeiros 28 dias*</span></div>
-        <div><strong>${meta} kg</strong><span>em ${dataMeta}</span></div>
+        <div><strong>${meta} kg</strong><span>sua meta</span></div>
+        <div><strong class="sm">0,5 a 1 kg</strong><span>por semana: ritmo saudável de referência</span></div>
       </div>
-      ${sonhoOpt ? `<p class="proj-dream">Em ${dataMeta}, ${nome || "você"} pode ${sonhoOpt.frase}.</p>` : ""}
-      <p class="resumo-nota">*Projeção estimada a partir dos seus dados. Resultados variam de pessoa para pessoa.</p>
+      ${sonhoOpt ? `<p class="proj-dream">${nome ? nome + ", o" : "O"} seu plano começa hoje rumo a: ${sonhoOpt.frase}.</p>` : ""}
+      <p class="resumo-nota">Resultados variam de pessoa para pessoa e dependem de seguir cada etapa.</p>
     </section>`;
   }
   const perfilDesc = pf && window.PERFIS ? window.PERFIS[pf] : "";
@@ -98,8 +95,8 @@
       ${pf ? `<p class="kicker">Seu resultado está pronto</p>
       <h1 class="h1-res">${nome ? nome + ", seu" : "Seu"} perfil é <span class="hl">${pf}</span></h1>
       ${perfilDesc ? `<p class="vsl-desc">${perfilDesc}</p>` : ""}
-      <p class="vsl-cmd">Assista: o vídeo mostra por que você não emagrece e como mudar isso em 28 dias. Seu plano está logo abaixo.</p>`
-      : `<h1>${nome ? nome + ", veja" : "Veja"} por que você não emagrece <span class="h1-sub">(e como mudar isso em 28 dias)</span></h1>
+      <p class="vsl-cmd">Assista: o vídeo mostra como funciona o plano de 28 dias. Seu plano está logo abaixo.</p>`
+      : `<h1>${nome ? nome + ", veja" : "Veja"} como emagrecer em casa, sem passar fome <span class="h1-sub">(o plano de 28 dias)</span></h1>
       <p class="vsl-cmd">${C.vslDelaySegundos ? "Assista até o final: o seu plano aparece logo abaixo do vídeo." : "Assista ao vídeo e veja o seu plano logo abaixo."}</p>`}
     </div>
     <div class="vsl ${C.vslFormato === "horizontal" ? "h" : "v"}">${vslHtml()}</div>
@@ -162,11 +159,8 @@
       <div class="trust"><span>Compra segura</span><span>Acesso pelo celular</span><span>Garantia de ${C.garantiaDias} dias</span></div>
     </div>`;
 
-  const porque = tentou.length
-    ? `<p>Você me contou que já tentou ${lista(tentou.map(t => t.toLowerCase()))}. E mesmo assim o corpo não respondeu como deveria.</p>
-       <p>Não foi falta de força de vontade. Nenhuma dessas estratégias olha para o corpo inteiro. Dieta restritiva desacelera o metabolismo. Chá e shake tiram água por alguns dias e o peso volta. Treino pesado machuca o joelho e faz você desistir na segunda semana.</p>`
-    : `<p>${fezQuiz && answers.tentou ? "Você me contou que ainda não tentou nada sério, e isso é uma vantagem: seu corpo vai responder sem os vícios de anos de dieta." : "A maioria das mulheres já tentou dieta restritiva, chá, shake e academia. E o corpo não respondeu."}</p>
-       <p>O motivo é simples: essas estratégias olham só para a balança. Dieta restritiva desacelera o metabolismo, chá tira água por alguns dias, treino pesado machuca e faz desistir.</p>`;
+  const porque = `<p>Muitas mulheres já tentaram dieta restritiva, chá, shake e academia, e não conseguiram manter.</p>
+       <p>O motivo é simples: essas estratégias olham só para a balança. Dieta muito restritiva é difícil de sustentar, chá tira água por alguns dias e treino pesado demais faz desistir na segunda semana.</p>`;
 
   $("#depois").innerHTML = `
     ${ofertaHtml("oferta1", "O seu plano completo")}
@@ -174,16 +168,16 @@
     <section class="sec">
       <h2>Por que nada funcionou até agora</h2>
       ${porque}
-      <p>Enquanto isso, os quilos continuam, a barriga não sai, as pernas pesam e a papada aparece em cada foto. <b>O Corpo Leve 28 é um plano para emagrecer de verdade, em casa, com poucos minutos por dia e sem passar fome.</b></p>
+      <p><b>O Corpo Leve 28 é um plano para emagrecer de verdade, em casa, com poucos minutos por dia e sem passar fome.</b></p>
     </section>
 
     <section class="sec">
       <h2>Como funcionam os 28 dias</h2>
       <ol class="phases">
-        <li><span>Semana 1</span><div><h3>Arrancada</h3><p>Cardápio emagrecedor e hábitos simples para os primeiros quilos irem embora. É quando a calça começa a folgar.</p></div></li>
-        <li><span>Semana 2</span><div><h3>Queima</h3><p>Treinos curtos em casa e ajustes na alimentação para o corpo queimar gordura todos os dias.</p></div></li>
+        <li><span>Semana 1</span><div><h3>Arrancada</h3><p>Cardápio emagrecedor e hábitos simples para começar bem, sem passar fome.</p></div></li>
+        <li><span>Semana 2</span><div><h3>Queima</h3><p>Treinos curtos em casa e ajustes na alimentação para manter o ritmo.</p></div></li>
         <li><span>Semana 3</span><div><h3>Firmeza</h3><p>Treinos localizados para ${yours.length ? lista(yours.filter(m => ["barriga", "papada", "pernas", "bracos", "culote"].includes(m)).map(m => MOD[m].nome)) || "as áreas que você marcou" : "barriga, papada e pernas"}.</p></div></li>
-        <li><span>Semana 4</span><div><h3>Manutenção</h3><p>Tudo vira hábito, para você continuar emagrecendo e não engordar de novo.</p></div></li>
+        <li><span>Semana 4</span><div><h3>Manutenção</h3><p>Tudo vira hábito, para você manter o que conquistou.</p></div></li>
       </ol>
     </section>
 
@@ -197,8 +191,8 @@
     <section class="block">
       <h3>Daqui a 28 dias</h3>
       <div class="vs">
-        <div class="sem"><h4>Se nada mudar</h4><ul><li>Mais quilos na balança</li><li>Roupas cada vez mais apertadas</li><li>Fugindo de fotos e espelhos</li><li>Mais uma dieta abandonada</li></ul></div>
-        <div class="com"><h4>Com o seu plano</h4><ul><li>Os primeiros quilos a menos</li><li>Roupas folgando</li><li>Pernas mais leves</li><li>Um método que cabe na sua rotina</li></ul></div>
+        <div class="sem"><h4>Se nada mudar</h4><ul><li>A mesma rotina de sempre</li><li>Recomeçar na segunda de novo</li><li>Mais uma dieta abandonada</li></ul></div>
+        <div class="com"><h4>Com o seu plano</h4><ul><li>Alimentação que cabe no seu dia</li><li>Treinos curtos em casa</li><li>Mais disposição</li><li>Um método que cabe na sua rotina</li></ul></div>
       </div>
     </section>
 
@@ -209,7 +203,7 @@
 
     <section class="sec fit">
       <div><h3>É para você se</h3><ul class="yes">
-        <li>Você se sente gorda e já tentou emagrecer de tudo quanto é jeito</li>
+        <li>Você quer emagrecer e já tentou outras dietas</li>
         <li>Quer resultado sem academia e sem passar fome</li>
         <li>Tem de 10 a 20 minutos por dia</li>
         <li>Cansou de começar e parar dietas</li></ul></div>
@@ -223,7 +217,6 @@
       <div><h3>Risco zero</h3><p>Siga o plano por ${C.garantiaDias} dias. Se não gostar, você pede o reembolso e recebe 100% de volta. O risco é todo nosso.</p></div>
     </section>
 
-    <div class="timer"><span>${fezQuiz ? "O desconto do seu teste fica reservado por" : "Condição especial válida por"}</span><b id="cd">15:00</b></div>
     ${ofertaHtml("oferta2", fezQuiz ? (nome ? nome + ", seu plano está esperando" : "Seu plano está esperando") : "Comece hoje")}
 
     <section class="block">
@@ -260,12 +253,8 @@
   else if (!usaMp4 && !usaAnimada) setTimeout(revelar, C.vslDelaySegundos * 1000);
 
   function initDepois() {
-    document.querySelectorAll("[data-checkout]").forEach(a => {
-      a.href = checkoutUrl();
-      a.addEventListener("click", () => { track("InitiateCheckout"); window.fbq && fbq("track", "InitiateCheckout"); });
-    });
+    T.ligarCheckout();   // link com UTMs + evento de compra antes de sair da página
     calendario();
-    startTimer();
     const sticky = $("#sticky"), alvos = [...document.querySelectorAll(".offer, #depois > .btn-buy, .vsl, #vslBuy")];
     const vis = new Set();
     const upd = () => sticky.classList.toggle("show", !vis.size && window.scrollY > 400);
@@ -277,10 +266,10 @@
 
   function calendario() {
     const fases = [
-      { nome: "Arrancada", meta: "começar a perder os primeiros quilos" },
-      { nome: "Queima", meta: "queimar gordura todos os dias" },
+      { nome: "Arrancada", meta: "começar com hábitos simples" },
+      { nome: "Queima", meta: "manter o ritmo dos treinos" },
       { nome: "Firmeza", meta: "firmar as áreas que você marcou" },
-      { nome: "Manutenção", meta: "continuar emagrecendo sem engordar de novo" },
+      { nome: "Manutenção", meta: "transformar tudo em hábito" },
     ];
     const treinos = yours.filter(m => !["expressa", "doce", "energia"].includes(m));
     if (!treinos.length) treinos.push("barriga");
@@ -300,39 +289,5 @@
     pick(1);
   }
 
-  function startTimer() {
-    const KEY = "cl28_deadline";
-    let deadline;
-    try { deadline = +sessionStorage.getItem(KEY); } catch (e) {}
-    if (!deadline || deadline < Date.now()) {
-      deadline = Date.now() + C.minutosOferta * 60e3;
-      try { sessionStorage.setItem(KEY, deadline); } catch (e) {}
-    }
-    const el = $("#cd");
-    const tick = () => {
-      const s = Math.max(0, Math.round((deadline - Date.now()) / 1000));
-      if (s <= 0) {
-        const box = el.closest(".timer");
-        box.innerHTML = "<span>Seu tempo reservado acabou, mas ainda dá para garantir o valor do teste abaixo.</span>";
-        box.classList.add("ended");
-        return;
-      }
-      el.textContent = `${String(Math.floor(s / 60)).padStart(2, "0")}:${String(s % 60).padStart(2, "0")}`;
-      setTimeout(tick, 1000);
-    };
-    tick();
-  }
-
-  // Repassa UTMs para o checkout (sem o nome)
-  function checkoutUrl() {
-    try {
-      const url = new URL(C.checkoutUrl);
-      params.forEach((v, k) => { if (k !== "n") url.searchParams.set(k, v); });
-      return url.toString();
-    } catch (e) {
-      console.warn("checkoutUrl inválido em config.js:", C.checkoutUrl);
-      return "#oferta1";
-    }
-  }
   if (/exemplo\.com/.test(C.checkoutUrl || "")) console.warn("Troque checkoutUrl em config.js pelo link real do seu checkout.");
 })();
