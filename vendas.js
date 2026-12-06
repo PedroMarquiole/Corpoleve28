@@ -67,20 +67,40 @@
     if (usaAnimada) return `<div id="vslAnim"></div>`;
     return `<div class="vsl-empty"><span>Seu vídeo de vendas aparece aqui</span><small>Configure vslUrl ou vslEmbedHtml em config.js</small></div>`;
   }
-  // Meta do teste (mesma conta do resultado do quiz)
-  let metaTxt = "";
-  if (fezQuiz && answers.peso && answers.meta && answers.meta < answers.peso) {
-    const semanas = Math.max(4, Math.ceil((answers.peso - answers.meta) / (answers.peso * 0.0105)));
-    const data = new Date(Date.now() + semanas * 7 * 864e5);
-    const longe = semanas > 40;
-    metaTxt = `${answers.meta} kg até ${data.toLocaleDateString("pt-BR", longe ? { day: "numeric", month: "long", year: "numeric" } : { day: "numeric", month: "long" })}`;
+  // Resultado do teste (mesma conta usada no quiz)
+  const sonhoStep = STEPS.find(s => s.id === "sonho");
+  const sonhoOpt = sonhoStep && sonhoStep.options.find(o => o.label === (answers.sonho || [])[0]);
+  let resumoHtml = "";
+  if (fezQuiz && answers.altura && answers.meta && answers.meta < answers.peso) {
+    const { altura, peso, meta } = answers;
+    const imc = peso / Math.pow(altura / 100, 2);
+    const faixa = imc < 18.5 ? "abaixo do peso" : imc < 25 ? "peso normal" : imc < 30 ? "sobrepeso" : imc < 35 ? "obesidade grau I" : imc < 40 ? "obesidade grau II" : "obesidade grau III";
+    const kg28 = Math.min(peso - meta, +(peso * 0.045).toFixed(1));
+    const semanas = Math.max(4, Math.ceil((peso - meta) / (peso * 0.0105)));
+    const dataMeta = new Date(Date.now() + semanas * 7 * 864e5).toLocaleDateString("pt-BR", semanas > 40 ? { day: "numeric", month: "long", year: "numeric" } : { day: "numeric", month: "long" });
+    resumoHtml = `
+    <section class="block resumo">
+      <h3>Seu IMC: ${imc.toFixed(1).replace(".", ",")}, ${faixa}</h3>
+      <div class="imc-bar" style="--pos:${Math.max(12, Math.min(88, ((imc - 15) / 30) * 100))}%"><div class="imc-pin">${nomeRaw && nomeRaw.length <= 12 ? nome : "Você"}</div><div class="imc-dot"></div></div>
+      <div class="imc-legend"><span style="left:0;transform:none">Abaixo</span><span style="left:23%">Normal</span><span style="left:42%">Sobrepeso</span><span style="left:75%">Obesidade</span></div>
+      <div class="proj-stats">
+        <div><strong>-${String(kg28).replace(".", ",")} kg</strong><span>nos primeiros 28 dias*</span></div>
+        <div><strong>${meta} kg</strong><span>em ${dataMeta}</span></div>
+      </div>
+      ${sonhoOpt ? `<p class="proj-dream">Em ${dataMeta}, ${nome || "você"} pode ${sonhoOpt.frase}.</p>` : ""}
+      <p class="resumo-nota">*Projeção estimada a partir dos seus dados. Resultados variam de pessoa para pessoa.</p>
+    </section>`;
   }
+  const perfilDesc = pf && window.PERFIS ? window.PERFIS[pf] : "";
   const ofertaJaAberta = (() => { try { return sessionStorage.getItem("cl28_revelado") === "1"; } catch (e) { return false; } })();
   $("#topo").innerHTML = `
     <div class="vsl-head">
-      ${pf ? `<p class="kicker">Seu perfil: ${pf}</p>` : ""}
-      <h1>${nome ? nome + ", veja" : "Veja"} por que você não emagrece <span class="h1-sub">(e como mudar isso em 28 dias)</span></h1>
-      <p class="vsl-cmd">${C.vslDelaySegundos ? "Assista até o final: o seu plano aparece logo abaixo do vídeo." : "Assista ao vídeo e veja o seu plano logo abaixo."}</p>
+      ${pf ? `<p class="kicker">Seu resultado está pronto</p>
+      <h1 class="h1-res">${nome ? nome + ", seu" : "Seu"} perfil é <span class="hl">${pf}</span></h1>
+      ${perfilDesc ? `<p class="vsl-desc">${perfilDesc}</p>` : ""}
+      <p class="vsl-cmd">Assista: o vídeo mostra por que você não emagrece e como mudar isso em 28 dias. Seu plano está logo abaixo.</p>`
+      : `<h1>${nome ? nome + ", veja" : "Veja"} por que você não emagrece <span class="h1-sub">(e como mudar isso em 28 dias)</span></h1>
+      <p class="vsl-cmd">${C.vslDelaySegundos ? "Assista até o final: o seu plano aparece logo abaixo do vídeo." : "Assista ao vídeo e veja o seu plano logo abaixo."}</p>`}
     </div>
     <div class="vsl ${C.vslFormato === "horizontal" ? "h" : "v"}">${vslHtml()}</div>
     <p class="vsl-note">${usaAnimada ? "Toque no vídeo para pausar. Leva menos de 4 minutos." : "Vídeo curto, menos de 4 minutos. Ligue o som do celular."}</p>
@@ -88,22 +108,15 @@
       <span class="lock" aria-hidden="true"></span>
       <div><b>Seu plano de 28 dias será liberado durante o vídeo</b><span>Continue assistindo para ver a condição especial de quem fez o teste.</span></div>
     </div>`}
-    <div class="vsl-learn">
+    ${fezQuiz ? "" : `<div class="vsl-learn">
       <h2>O que você vai descobrir neste vídeo</h2>
       <ul>
         <li>O erro que faz quase toda dieta falhar na segunda semana</li>
         <li>Como emagrecer em casa, sem passar fome e sem academia</li>
-        <li>O plano de 28 dias ${pf ? `montado para o perfil ${pf}` : "que cabe na sua rotina"}</li>
+        <li>O plano de 28 dias que cabe na sua rotina</li>
       </ul>
-    </div>
-    ${fezQuiz ? `<div class="vsl-result">
-      <h2>Seu resultado no teste</h2>
-      <div class="vr-grid">
-        ${pf ? `<div><span>Perfil</span><b>${pf}</b></div>` : ""}
-        ${metaTxt ? `<div><span>Sua meta</span><b>${metaTxt}</b></div>` : ""}
-        <div><span>Seu plano</span><b>${mods.length} partes, feitas para você</b></div>
-      </div>
-    </div>` : ""}`;
+    </div>`}`;
+  if (resumoHtml) $("#topo").insertAdjacentHTML("afterend", resumoHtml);
   if (usaMp4) {
     window.VSLPlayer.montar($("#vslOwn"), {
       src: C.vslMp4, poster: C.vslCapa || "",

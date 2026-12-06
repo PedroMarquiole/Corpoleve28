@@ -102,3 +102,11 @@ window.QUIZ_STEPS = [
   },
   { id: "loading", type: "loading" },
 ];
+
+// Perfis do resultado (mostrados na página do plano)
+window.PERFIS = {
+  "Fome Emocional": "Você não come só por fome, come por emoção. Ansiedade e vontade de doce fazem você comer sem perceber, e essa gordura vai direto para a barriga.",
+  "Efeito Sanfona": "Você já emagreceu antes, mas o peso sempre volta. Dietas radicais fazem o corpo economizar energia e recuperar os quilos assim que você para.",
+  "Rotina Corrida": "Sua rotina não deixa espaço para você. A alimentação fica para depois, o corpo fica parado, e os quilos vão se acumulando.",
+  "Gordura Acumulada": "Os quilos foram chegando aos poucos e hoje pesam no corpo e na autoestima. Você precisa de um caminho simples, passo a passo, para emagrecer de vez.",
+};

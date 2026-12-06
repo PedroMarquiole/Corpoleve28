@@ -590,3 +590,11 @@ button, a, input[type=range], .spot { touch-action: manipulation; -webkit-tap-hi
 .legal-foot { display: flex; justify-content: center; gap: 18px; padding: 18px 0 6px; font-size: 12px; }
 .legal-foot a { color: var(--muted, #6E6475); text-decoration: none; }
 .price .per-day { margin-top: 6px; font-size: 13px; font-weight: 700; color: #2F9A72; }
+
+/* Página única: resultado no topo do vídeo + resumo do teste */
+.vsl-head .h1-res { font-size: clamp(26px, 7.4vw, 34px); line-height: 1.12; margin-bottom: 8px; }
+.vsl-head .h1-res .hl { color: var(--champ); }
+.vsl-desc { font-size: 14px; line-height: 1.45; color: #E2D5E6; margin-bottom: 10px; }
+.resumo { margin-bottom: 16px; }
+.resumo .imc-legend { margin-bottom: 16px; }
+.block.resumo .resumo-nota { margin-top: 10px; font-size: 11px; line-height: 1.4; color: var(--soft); }
