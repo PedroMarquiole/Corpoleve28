@@ -320,15 +320,24 @@
     document.addEventListener("click", e => { if (e.target.closest("[data-checkout]")) mostrou = true; });
     // Computador: o mouse sai pela parte de cima da janela
     document.addEventListener("mouseout", e => { if (!e.relatedTarget && e.clientY <= 0) abrir("mouse"); });
-    // Celular: rolagem rápida para cima depois de ter descido
-    let ultY = window.scrollY, ultT = performance.now(), maxY = 0;
+    // Celular: subida para o topo da página (no ritmo normal do iPhone).
+    // Guarda as posições dos últimos 700 ms; se subiu mais de 200 px nesse tempo, abre.
+    let maxY = 0, pontos = [];
     window.addEventListener("scroll", () => {
       const y = window.scrollY, t = performance.now();
       maxY = Math.max(maxY, y);
-      const vel = (ultY - y) / Math.max(1, t - ultT);   // px por ms, positivo = subindo
-      if (maxY > 600 && vel > 2 && y < maxY - 300) abrir("rolagem");
-      ultY = y; ultT = t;
+      pontos.push([t, y]);
+      pontos = pontos.filter(p => t - p[0] <= 700);
+      const maisBaixo = Math.max(...pontos.map(p => p[1]));
+      if (maxY > 250 && maisBaixo - y > 200) abrir("rolagem");
     }, { passive: true });
+    // Celular e computador: saiu para outro app ou outra aba e voltou
+    let saiuEm = 0;
+    document.addEventListener("visibilitychange", () => {
+      if (document.hidden) { saiuEm = Date.now(); return; }
+      if (saiuEm && Date.now() - saiuEm > 1500) setTimeout(() => abrir("voltou"), 400);
+      saiuEm = 0;
+    });
   })();
 
   function initDepois() {
