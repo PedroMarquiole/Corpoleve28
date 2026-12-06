@@ -103,7 +103,7 @@
       <p class="vsl-cmd">${C.vslDelaySegundos ? "Assista até o final: o seu plano aparece logo abaixo do vídeo." : "Assista ao vídeo e veja o seu plano logo abaixo."}</p>`}
     </div>
     <div class="vsl ${C.vslFormato === "horizontal" ? "h" : "v"}">${vslHtml()}</div>
-    <a class="btn btn-buy vsl-buy" href="#" data-checkout id="vslBuy" ${ofertaJaAberta || !C.vslDelaySegundos ? "" : "hidden"}>Quero meu plano por R$ ${C.precoPor}<small>Acesso imediato no seu e-mail</small></a>
+    <a class="btn btn-buy vsl-buy" href="#" data-checkout id="vslBuy" ${ofertaJaAberta || !C.vslDelaySegundos ? "" : "hidden"}>Quero meu plano</a>
     <p class="vsl-note">${usaAnimada ? "Toque no vídeo para pausar. Leva menos de 4 minutos." : "Vídeo curto, menos de 4 minutos. Ligue o som do celular."}</p>
     ${ofertaJaAberta || !C.vslDelaySegundos ? "" : `<div class="vsl-teaser" id="vslTeaser">
       <span class="lock" aria-hidden="true"></span>
