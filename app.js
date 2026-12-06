@@ -344,12 +344,18 @@
       </div>
 
       <div class="perfil">
-        <div class="perfil-tags"><span class="tag">Seu perfil</span><span class="perfil-imc">IMC ${imc.toFixed(1).replace(".", ",")}, ${faixa[0].toLowerCase() + faixa.slice(1)}</span></div>
+        <span class="tag">Seu perfil</span>
         <h2>${pf.nome}</h2>
         <p>${pf.desc}</p>
       </div>
 
       <a class="btn btn-buy res-cta" href="#" data-vendas>Ver meu plano completo<small>Começa com um vídeo curto</small></a>
+
+      <div class="block">
+        <h3>Seu IMC: ${imc.toFixed(1).replace(".", ",")}, ${faixa[0].toLowerCase() + faixa.slice(1)}</h3>
+        <div class="imc-bar"><div class="imc-pin" style="left:${Math.max(12, Math.min(88, ((imc - 15) / 30) * 100))}%">${nome && nome.length <= 12 ? esc(nome) : "Você"}</div></div>
+        <div class="imc-legend"><span style="left:0;transform:none">Abaixo</span><span style="left:23%">Normal</span><span style="left:42%">Sobrepeso</span><span style="left:75%">Obesidade</span></div>
+      </div>
 
       <div class="block proj">
         <h3>Começando hoje, você pode chegar lá</h3>

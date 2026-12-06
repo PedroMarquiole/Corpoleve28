@@ -574,3 +574,8 @@ button, a, input[type=range], .spot { touch-action: manipulation; -webkit-tap-hi
 .proj .chart { max-height: 150px; }
 .proj-dream { margin-top: 12px; font-weight: 800; font-size: 17px; line-height: 1.3; color: var(--berry-2); background: var(--berry-soft); border-radius: 14px; padding: 12px 14px; }
 .proj-urg { margin-top: 10px; font-size: 13px; color: var(--soft); }
+.imc-legend { position: relative; height: 16px; display: block; }
+.imc-legend span { position: absolute; top: 0; transform: translateX(-50%); white-space: nowrap; }
+@media (max-width: 360px) { .imc-legend span { font-size: 10px; } }
+/* Faixas na escala real (IMC 15 a 45): abaixo até 18,5, normal até 25, sobrepeso até 30, obesidade (laranja ao vermelho) a partir de 30 */
+.imc-bar { background: linear-gradient(90deg, #8EC5E8 0 11.7%, #6CC59A 11.7% 33.3%, #F4C96B 33.3% 50%, #EF8F5E 50%, #C9365B 100%); }
