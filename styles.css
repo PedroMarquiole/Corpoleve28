@@ -585,3 +585,8 @@ button, a, input[type=range], .spot { touch-action: manipulation; -webkit-tap-hi
 .imc-pin::after { bottom: -9px; border-width: 9px 8px 0; border-style: solid; border-color: var(--aub) transparent transparent; }
 .imc-dot { position: absolute; left: var(--pos); top: 50%; width: 20px; height: 20px; transform: translate(-50%, -50%); border-radius: 50%; background: #fff; border: 4px solid var(--aub); box-shadow: 0 2px 8px rgba(42,18,48,.35); }
 .imc-pin { overflow: visible; max-width: none; }
+
+/* Rodapé legal da capa e preço por dia */
+.legal-foot { display: flex; justify-content: center; gap: 18px; padding: 18px 0 6px; font-size: 12px; }
+.legal-foot a { color: var(--muted, #6E6475); text-decoration: none; }
+.price .per-day { margin-top: 6px; font-size: 13px; font-weight: 700; color: #2F9A72; }
