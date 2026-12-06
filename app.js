@@ -353,7 +353,7 @@
 
       <div class="block">
         <h3>Seu IMC: ${imc.toFixed(1).replace(".", ",")}, ${faixa[0].toLowerCase() + faixa.slice(1)}</h3>
-        <div class="imc-bar"><div class="imc-pin" style="left:${Math.max(12, Math.min(88, ((imc - 15) / 30) * 100))}%">${nome && nome.length <= 12 ? esc(nome) : "Você"}</div></div>
+        <div class="imc-bar" style="--pos:${Math.max(12, Math.min(88, ((imc - 15) / 30) * 100))}%"><div class="imc-pin">${nome && nome.length <= 12 ? esc(nome) : "Você"}</div><div class="imc-dot"></div></div>
         <div class="imc-legend"><span style="left:0;transform:none">Abaixo</span><span style="left:23%">Normal</span><span style="left:42%">Sobrepeso</span><span style="left:75%">Obesidade</span></div>
       </div>
 

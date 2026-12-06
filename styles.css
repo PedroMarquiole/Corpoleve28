@@ -579,3 +579,9 @@ button, a, input[type=range], .spot { touch-action: manipulation; -webkit-tap-hi
 @media (max-width: 360px) { .imc-legend span { font-size: 10px; } }
 /* Faixas na escala real (IMC 15 a 45): abaixo até 18,5, normal até 25, sobrepeso até 30, obesidade (laranja ao vermelho) a partir de 30 */
 .imc-bar { background: linear-gradient(90deg, #8EC5E8 0 11.7%, #6CC59A 11.7% 33.3%, #F4C96B 33.3% 50%, #EF8F5E 50%, #C9365B 100%); }
+/* Retângulo com o nome + seta apontando para o ponto exato da barra */
+.imc-bar { margin-top: 50px; }
+.imc-pin { left: var(--pos); top: -44px; padding: 4px 11px; font-size: 13px; border-radius: 9px; }
+.imc-pin::after { bottom: -9px; border-width: 9px 8px 0; border-style: solid; border-color: var(--aub) transparent transparent; }
+.imc-dot { position: absolute; left: var(--pos); top: 50%; width: 20px; height: 20px; transform: translate(-50%, -50%); border-radius: 50%; background: #fff; border: 4px solid var(--aub); box-shadow: 0 2px 8px rgba(42,18,48,.35); }
+.imc-pin { overflow: visible; max-width: none; }
