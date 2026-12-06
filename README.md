@@ -3,7 +3,7 @@
 Site estático (HTML/CSS/JS), sem build. Pronto para a Vercel.
 
 ## Fluxo
-Anúncio → `index.html` (capa + quiz de 9 passos + resultado) → `vendas.html` (VSL + oferta) → checkout
+Anúncio → `index.html` (capa + quiz de 6 passos + resultado) → `vendas.html` (VSL + oferta) → checkout
 
 ## Arquivos
 - `config.js` — preço, checkout, VSL, links do rodapé, pixel, webhook, depoimentos
