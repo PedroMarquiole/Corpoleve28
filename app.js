@@ -303,20 +303,14 @@
   }
   function pontos() {
     const p = [];
-    if (area("barriga") || has("sintomas", "Barriga"))
-      p.push("<b>Barriga.</b> É a gordura mais teimosa do corpo da mulher. Seu cardápio e o Barriga Seca focam nela desde a primeira semana.");
-    if (area("pernas") || has("sintomas", "Pernas"))
-      p.push("<b>Pernas pesadas e varizes.</b> O excesso de peso aumenta a pressão nas veias das pernas. Cada quilo a menos alivia, e o Pernas Leves ajuda você a terminar o dia sem dor.");
-    if (area("papada") || has("sintomas", "Papada"))
-      p.push("<b>Papada.</b> É gordura acumulada no pescoço, e ela diminui quando você emagrece. O Adeus Papada complementa com 5 minutos de exercícios por dia.");
-    if (has("sintomas", "joelhos"))
-      p.push("<b>Joelhos e costas.</b> Cada quilo a menos tira peso das suas articulações. Seus treinos são todos sem impacto.");
-    if (has("sintomas", "fôlego"))
-      p.push("<b>Falta de fôlego.</b> Seu corpo gasta energia demais carregando peso extra. A disposição costuma ser a primeira coisa a voltar.");
-    if (area("culote") || area("bracos"))
-      p.push("<b>Braços, quadril e culote.</b> Treinos curtos e localizados firmam essas áreas enquanto a gordura vai embora.");
-    if (!p.length) p.push("<b>Gordura localizada.</b> Seu plano combina cardápio emagrecedor e treinos curtos nas áreas que mais te incomodam.");
-    return p;
+    if (area("barriga") || has("sintomas", "Barriga")) p.push("<b>Barriga:</b> cardápio e treino focados nela desde a primeira semana");
+    if (area("pernas") || has("sintomas", "Pernas")) p.push("<b>Pernas:</b> menos peso e cansaço no fim do dia");
+    if (area("papada") || has("sintomas", "Papada")) p.push("<b>Papada:</b> rosto mais fino conforme os quilos vão embora");
+    if (has("sintomas", "joelhos")) p.push("<b>Joelhos e costas:</b> treinos sem impacto, e cada quilo a menos alivia");
+    if (has("sintomas", "fôlego")) p.push("<b>Disposição:</b> costuma ser a primeira coisa a voltar");
+    if (area("culote") || area("bracos")) p.push("<b>Braços e quadril:</b> mais firmes com treinos curtos");
+    if (!p.length) p.push("<b>Gordura localizada:</b> cardápio e treinos nas áreas que mais incomodam");
+    return [...p.slice(0, 2), "<b>Sem fome e sem academia:</b> de 10 a 20 minutos por dia, em casa"];
   }
 
   // ---------- Resultado + Oferta ----------
@@ -334,61 +328,46 @@
     const { altura, peso, meta } = answers;
     const imc = peso / Math.pow(altura / 100, 2);
     const faixa = imc < 18.5 ? "Abaixo do peso" : imc < 25 ? "Peso normal" : imc < 30 ? "Sobrepeso" : imc < 35 ? "Obesidade grau I" : imc < 40 ? "Obesidade grau II" : "Obesidade grau III";
-    const pin = Math.max(12, Math.min(88, ((imc - 15) / 30) * 100));
     const perder = peso - meta;
     const kg28 = Math.min(perder, +(peso * 0.045).toFixed(1));
     const semanas = Math.max(4, Math.ceil(perder / (peso * 0.0105)));
     const longe = semanas > 40;
     const dataMeta = new Date(Date.now() + semanas * 7 * 864e5).toLocaleDateString("pt-BR", longe ? { day: "numeric", month: "long", year: "numeric" } : { day: "numeric", month: "long" });
     const pf = perfil();
-    const mods = [...computeMods()];
     const sonhoStep = STEPS.find(s => s.id === "sonho");
     const sonhoOpt = sonhoStep && sonhoStep.options.find(o => o.label === (answers.sonho || [])[0]);
     const quem = nome ? esc(nome) : "você";
-    const Quem = nome ? esc(nome) : "Você";
 
     $("#resultado").innerHTML = `
       <div class="res-head">
-        <h1>${nome ? esc(nome) + ", seu" : "Seu"} plano para emagrecer está pronto</h1>
+        <h1>${nome ? esc(nome) + ", seu" : "Seu"} resultado está pronto</h1>
       </div>
 
       <div class="perfil">
-        <span class="tag">Seu perfil</span>
+        <div class="perfil-tags"><span class="tag">Seu perfil</span><span class="perfil-imc">IMC ${imc.toFixed(1).replace(".", ",")}, ${faixa[0].toLowerCase() + faixa.slice(1)}</span></div>
         <h2>${pf.nome}</h2>
         <p>${pf.desc}</p>
       </div>
 
       <a class="btn btn-buy res-cta" href="#" data-vendas>Ver meu plano completo<small>Começa com um vídeo curto</small></a>
 
-      <div class="block">
-        <h3>Seu IMC: ${imc.toFixed(1).replace(".", ",")}, ${faixa[0].toLowerCase() + faixa.slice(1)}</h3>
-        <div class="imc-bar"><div class="imc-pin" style="left:${pin}%">${Quem.length > 12 ? "Você" : Quem}</div></div>
-        <div class="imc-legend"><span>Abaixo</span><span>Normal</span><span>Sobrepeso</span><span>Obesidade</span></div>
-      </div>
-
-      <div class="block">
-        <h3>Quanto você pode perder seguindo o plano</h3>
+      <div class="block proj">
+        <h3>Começando hoje, você pode chegar lá</h3>
         <div class="proj-stats">
           <div><strong>-${String(kg28).replace(".", ",")} kg</strong><span>nos primeiros 28 dias*</span></div>
-          <div><strong>${meta} kg</strong><span>previsto para ${dataMeta}</span></div>
+          <div><strong>${meta} kg</strong><span>em ${dataMeta}</span></div>
         </div>
         ${chart(peso, meta, semanas)}
+        ${sonhoOpt ? `<p class="proj-dream">Em ${dataMeta}, ${quem} pode ${sonhoOpt.frase}.</p>` : ""}
+        <p class="proj-urg">Essa data conta a partir de hoje. Cada dia que você adia empurra a sua meta para frente.</p>
       </div>
 
-      ${sonhoOpt ? `<div class="dream"><p>Em ${dataMeta}, ${quem} pode ${sonhoOpt.frase}.</p><small>É para isso que cada dia do seu plano foi pensado.</small></div>` : ""}
-
       <div class="block">
-        <h3>O que vai mudar no seu corpo</h3>
+        <h3>O que vai mudar</h3>
         <ul class="points">${pontos().map(t => `<li>${t}</li>`).join("")}</ul>
       </div>
 
-      <div class="block">
-        <h3>Seu plano tem ${mods.length} módulos</h3>
-        <ul class="teaser">${mods.map(m => `<li class="${MOD[m].fixo ? "" : "yours"}">${MOD[m].nome}</li>`).join("")}</ul>
-        <p>Na próxima página você vê como funciona cada etapa, o seu calendário dos 28 dias e como liberar o seu acesso.</p>
-      </div>
-
-      <a class="btn btn-buy" href="#" data-vendas>Ver meu plano completo<small>Começa com um vídeo curto</small></a>
+      <a class="btn btn-buy" href="#" data-vendas>Quero ver o meu plano agora<small>Gratuito para assistir, leva 3 minutos</small></a>
 
       <p class="disclaimer">*Projeção estimada a partir dos dados informados. Resultados variam de pessoa para pessoa e dependem de seguir cada etapa. Este conteúdo não substitui acompanhamento médico ou nutricional.</p>`;
 
