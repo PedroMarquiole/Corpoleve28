@@ -31,8 +31,8 @@ window.FUNIL_CONFIG = {
   vslDelaySegundos: 172, // R$ 19,90 aparece em 2:52 no vídeo
 
   // Links do rodapé da página de vendas (o Meta exige política de privacidade). Vazio = não aparece.
-  termosUrl: "",
-  privacidadeUrl: "",
+  termosUrl: "termos",
+  privacidadeUrl: "privacidade",
   contatoUrl: "",
 
   webhookLead: "", // opcional: URL p/ receber as respostas do quiz (POST JSON)

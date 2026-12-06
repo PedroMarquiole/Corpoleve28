@@ -14,9 +14,9 @@ Anúncio → `index.html` (capa + quiz de 9 passos + resultado) → `vendas.html
 - `vsl/roteiro-vsl.md` — roteiro da VSL
 
 ## Antes de rodar anúncio (config.js)
-- `checkoutUrl`: link real do checkout (hoje é um exemplo)
-- `vslEmbedHtml`: código do Vturb/Panda; `vslDelaySegundos`: segundo em que o preço é falado
-- `privacidadeUrl` e `termosUrl`: o Meta exige política de privacidade
+- `checkoutUrl`: link do checkout da Cakto
+- `vslMp4` / `vslDelaySegundos`: vídeo e segundo em que o preço é falado
+- `privacidade.html` e `termos.html`: páginas exigidas pelo Meta (links no rodapé)
 - `depoimentos`: só reais e autorizados (os de exemplo ficam escondidos automaticamente)
 - `pixelMeta`: ID do Pixel
 

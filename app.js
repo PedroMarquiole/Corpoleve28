@@ -132,7 +132,7 @@
     // Reta final: mostra quanto falta para o resultado (menos desistência)
     const faltam = quizCount - idx - 1;
     const nudge = step.type !== "loading" && idx >= quizCount - 4
-      ? `<p class="nudge">${faltam === 0 ? "Última pergunta: seu resultado está pronto" : `Falta pouco: só mais ${faltam} ${faltam > 1 ? "perguntas" : "pergunta"} para o seu resultado`}</p>` : "";
+      ? `<p class="nudge">${faltam === 0 ? "Última pergunta antes do seu resultado" : `Falta pouco: só mais ${faltam} ${faltam > 1 ? "perguntas" : "pergunta"} para o seu resultado`}</p>` : "";
     const head = `${nudge}<h2>${fmt(step.title)}</h2>${step.subtitle ? `<p class="sub">${fmt(step.subtitle)}</p>` : ""}`;
 
     if (step.type === "nome") {

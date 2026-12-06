@@ -49,7 +49,7 @@
   const total = mods.reduce((s, m) => s + MOD[m].valor, 0);
   const pf = perfil();
   const rodape = [["termosUrl", "Termos de uso"], ["privacidadeUrl", "Política de privacidade"], ["contatoUrl", "Contato"]]
-    .filter(([k]) => C[k]).map(([k, t]) => `<a href="${esc(C[k])}" target="_blank" rel="noopener">${t}</a>`).join("");
+    .filter(([k]) => C[k]).map(([k, t]) => `<a href="${esc(C[k])}">${t}</a>`).join("");
   const formaPagamento = C.parcelas ? "ou " + esc(C.parcelas) : "Pagamento único, no Pix ou no cartão";
   const tentou = (answers.tentou || []).filter(t => !t.includes("Nunca"));
   // Só mostra depoimentos preenchidos de verdade (os de exemplo ficam escondidos)
@@ -142,6 +142,7 @@
         <div class="de">Valor total: <s>R$ ${total},00</s></div>
         <div class="por">R$ ${C.precoPor}</div>
         <div class="parc">${formaPagamento}</div>
+        <div class="per-day">Menos de R$ ${(Math.ceil(parseFloat(String(C.precoPor).replace(",", ".")) / 28 * 100) / 100).toFixed(2).replace(".", ",")} por dia de plano</div>
       </div>
       <a class="btn btn-buy" href="#" data-checkout>Quero meu plano agora<small>Acesso imediato no seu e-mail</small></a>
       <div class="trust"><span>Compra segura</span><span>Acesso pelo celular</span><span>Garantia de ${C.garantiaDias} dias</span></div>

@@ -1,0 +1,14 @@
+:root { --aub: #2A1230; --rose: #A0285F; --ink: #1E1424; --muted: #6E6475; --bg: #F7F4F9; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.65 "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+header { background: #fff; border-bottom: 1px solid #ECE6F0; padding: 14px 16px; text-align: center; }
+.brand { color: var(--ink); font-weight: 800; text-decoration: none; }
+.brand span { background: var(--aub); color: #fff; border-radius: 6px; padding: 1px 6px; font-size: .8em; }
+main { max-width: 720px; margin: 0 auto; padding: 24px 16px 48px; }
+h1 { font-size: 28px; line-height: 1.2; margin: 8px 0 4px; }
+h2 { font-size: 18px; margin: 28px 0 6px; color: var(--aub); }
+.upd { color: var(--muted); font-size: 14px; margin: 0 0 20px; }
+ul { padding-left: 20px; }
+li { margin: 6px 0; }
+a { color: var(--rose); }
+.back { margin-top: 36px; }
