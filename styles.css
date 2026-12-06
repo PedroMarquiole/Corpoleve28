@@ -598,3 +598,11 @@ button, a, input[type=range], .spot { touch-action: manipulation; -webkit-tap-hi
 .resumo { margin-bottom: 16px; }
 .resumo .imc-legend { margin-bottom: 16px; }
 .block.resumo .resumo-nota { margin-top: 10px; font-size: 11px; line-height: 1.4; color: var(--soft); }
+
+/* Botões de compra pulsando (chamam atenção sem atrapalhar a leitura) */
+@keyframes pulsar {
+  0%, 100% { transform: scale(1); box-shadow: 0 10px 24px rgba(160,40,95,.35), 0 0 0 0 rgba(201,54,91,.55); }
+  50% { transform: scale(1.035); box-shadow: 0 12px 28px rgba(160,40,95,.45), 0 0 0 12px rgba(201,54,91,0); }
+}
+body.vendas .btn-buy { animation: pulsar 1.6s ease-in-out infinite; will-change: transform; }
+body.vendas .btn-buy:active { animation: none; transform: scale(.98); }
