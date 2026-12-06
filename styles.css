@@ -552,32 +552,3 @@ button, a, input[type=range], .spot { touch-action: manipulation; -webkit-tap-hi
 .vr-grid span { font-size: 13px; color: #CDBCD2; white-space: nowrap; }
 .vr-grid b { font-size: 15px; color: var(--champ); text-align: right; }
 .vsl-teaser span { display: block; line-height: 1.35; margin-top: 2px; }
-
-/* ---------- Pop-up de saída ---------- */
-body.ep-aberto { overflow: hidden; }
-.exit-pop { position: fixed; inset: 0; z-index: 100; display: grid; place-items: center; padding: max(16px, env(safe-area-inset-top, 0px)) 16px max(16px, env(safe-area-inset-bottom, 0px)); background: rgba(20,8,24,.72); backdrop-filter: blur(4px); opacity: 0; transition: opacity .25s; }
-.exit-pop[hidden] { display: none; }
-.exit-pop.on { opacity: 1; }
-.ep-card { width: min(100%, 420px); max-height: 100%; overflow-y: auto; background: #fff; border-radius: 26px; position: relative; box-shadow: 0 30px 80px rgba(0,0,0,.45); transform: translateY(18px) scale(.97); transition: transform .3s cubic-bezier(.2,.8,.2,1); }
-.exit-pop.on .ep-card { transform: none; }
-.ep-x { position: absolute; top: 12px; right: 12px; z-index: 2; width: 38px; height: 38px; border: 0; border-radius: 50%; background: rgba(255,255,255,.16); color: #fff; font-size: 24px; line-height: 1; cursor: pointer; }
-.ep-top { background: radial-gradient(120% 90% at 20% 0%, var(--aub-2), var(--aub) 65%); color: #fff; padding: 26px 22px 22px; border-radius: 26px 26px 0 0; }
-.ep-pill { display: inline-block; background: var(--champ); color: var(--aub); font-weight: 800; font-size: 13px; padding: 4px 12px; border-radius: 20px; margin-bottom: 12px; }
-.ep-top h2 { font-size: 28px; line-height: 1.08; margin: 0 0 10px; color: #fff; }
-.ep-top h2 span { color: var(--champ); }
-.ep-top p { font-size: 15px; color: #E2D5E6; margin: 0; }
-.ep-body { padding: 20px 22px 18px; display: grid; gap: 14px; }
-.ep-body ul { list-style: none; display: grid; gap: 10px; margin: 0; padding: 0; }
-.ep-body li { padding-left: 30px; position: relative; font-size: 15px; font-weight: 700; }
-.ep-body li::before { content: ""; position: absolute; left: 0; top: 1px; width: 20px; height: 20px; border-radius: 50%; background: var(--sage) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4 8.3l2.6 2.6L12 5.5' fill='none' stroke='white' stroke-width='2.2' stroke-linecap='round'/%3E%3C/svg%3E") center/75% no-repeat; }
-.ep-price { display: flex; align-items: center; justify-content: space-between; gap: 10px; background: var(--bg); border-radius: 16px; padding: 12px 16px; }
-.ep-price small { display: block; font-size: 13px; color: var(--soft); font-weight: 600; }
-.ep-price s { color: var(--danger); }
-.ep-price b { font-size: 38px; font-weight: 800; letter-spacing: -0.04em; line-height: 1; }
-.ep-seal { font-size: 12px; font-weight: 800; color: var(--aub); background: var(--champ); border-radius: 12px; padding: 8px 10px; text-align: center; line-height: 1.2; flex-shrink: 0; }
-.ep-buy { font-size: 17px; }
-.ep-no { border: 0; background: none; color: var(--soft); font-size: 14px; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; padding: 4px; }
-@media (prefers-reduced-motion: reduce) { .exit-pop, .ep-card { transition: none; } }
-.ep-price em { display: block; font-style: normal; font-size: 13px; font-weight: 700; color: var(--sage); margin-top: 4px; }
-.ep-risco { margin: -2px 0 0; font-size: 13px; color: var(--soft); text-align: center; }
-.ep-risco b { color: var(--ink); }
