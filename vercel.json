@@ -5,6 +5,11 @@
       "source": "/membros",
       "destination": "/membros/",
       "permanent": true
+    },
+    {
+      "source": "/vendas",
+      "destination": "/",
+      "permanent": false
     }
   ],
   "headers": [

@@ -3,16 +3,17 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <title>Corpo Leve 28 | Seu plano para emagrecer</title>
-  <meta name="description" content="Teste de 1 minuto que monta um plano de 28 dias para emagrecer em casa, sem passar fome." />
+  <title>Corpo Leve 28 | Emagreça em casa, sem passar fome</title>
+  <meta name="description" content="Plano de 28 dias para emagrecer em casa: cardápio com comida de mercado e treinos de 15 minutos, sem academia." />
   <meta name="theme-color" content="#2A1230" />
   <link rel="icon" href="favicon.png" type="image/png" />
   <link rel="apple-touch-icon" href="apple-touch-icon.png" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Corpo Leve 28" />
-  <meta property="og:title" content="Corpo Leve 28 | Seu plano para emagrecer" />
-  <meta property="og:description" content="Teste de 1 minuto que monta um plano de 28 dias para emagrecer em casa, sem passar fome." />
+  <meta property="og:title" content="Corpo Leve 28 | Emagreça em casa, sem passar fome" />
+  <meta property="og:description" content="Plano de 28 dias com cardápio de comida de mercado e treinos de 15 minutos em casa." />
   <meta property="og:image" content="https://corpoleve-iota.vercel.app/og.jpg" />
+  <link rel="preload" as="image" href="capa-vsl.webp" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <!-- Fonte sem bloquear a primeira pintura da tela -->
@@ -23,40 +24,109 @@
   <!-- Utmify: captura de UTMs (script oficial) -->
   <script src="https://cdn.utmify.com.br/scripts/utms/latest.js" data-utmify-prevent-xcod-sck data-utmify-prevent-subids async defer></script>
 </head>
-<body>
-  <header class="topbar" id="topbar">
-    <button class="back" id="back" aria-label="Voltar" hidden>
-      <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
-    </button>
+<body class="vendas">
+  <header class="topbar">
     <div class="brand">Corpo Leve <span>28</span></div>
-    <div class="count" id="count"></div>
-    <div class="progress" aria-hidden="true"><div class="progress-fill" id="progress"></div></div>
   </header>
 
+  <!-- Página única: anúncio → esta página → checkout. Funciona sem JavaScript (links reais).
+       O link do checkout aparece aqui e no config.js: se trocar, troque nos dois. -->
   <main id="app">
-    <section class="screen active" id="intro">
-      <div class="hero">
-        <h1>Quer emagrecer em casa sem passar fome?</h1>
-        <p class="lead">Faça o teste de 1 minuto e receba um plano de 28 dias para emagrecer em casa, sem passar fome e sem academia.</p>
-        <div class="hero-figure">
-          <div class="figure" id="heroFigure"></div>
-          <p class="tap-hint">Toque na área que você quer trabalhar</p>
-        </div>
-        <button class="btn btn-main" data-start>Quero meu plano para emagrecer</button>
-        <p class="micro">Grátis e sem cadastro. Leva menos de 1 minuto.</p>
-        <ul class="gets" aria-label="O que você recebe no final">
-          <li>Seu perfil</li><li>Sua meta de peso</li><li>Seu plano de 28 dias</li>
-        </ul>
+    <section class="topo-fixo">
+      <div class="vsl-head">
+        <p class="kicker">Plano de 28 dias para mulheres</p>
+        <h1>Emagreça em casa, sem passar fome e sem academia</h1>
+        <p class="vsl-cmd">Assista ao vídeo curto e ligue o som do celular.</p>
       </div>
-      <footer class="legal-foot"><a href="privacidade">Privacidade</a><a href="termos">Termos de uso</a></footer>
+      <div class="vsl v" id="vslBox"><video src="vsl.mp4" poster="capa-vsl.webp" controls playsinline preload="none"></video></div>
+      <a class="btn btn-buy vsl-buy" href="https://pay.cakto.com.br/afwjbbg_1411334" data-checkout>Quero meu plano</a>
+      <p class="vsl-preco">De <s>R$ 133</s> por <b>R$ 19,90</b> · garantia de 7 dias</p>
+      <ul class="vsl-ganhos">
+        <li>Cardápio com comida de mercado, sem passar fome</li>
+        <li>Treinos de 15 minutos em casa, sem academia</li>
+        <li>Acesso imediato no celular, logo após a compra</li>
+      </ul>
     </section>
 
-    <section class="screen" id="quiz" aria-live="polite"></section>
+    <!-- Escolha de 1 toque (substitui o quiz): não trava nada, só ajusta a oferta -->
+    <section class="block foco" id="foco">
+      <h3>Qual área você quer trabalhar primeiro?</h3>
+      <p>Toque e veja o treino do plano feito para ela.</p>
+      <div class="foco-chips">
+        <button type="button" data-foco="barriga">Barriga</button>
+        <button type="button" data-foco="papada">Papada</button>
+        <button type="button" data-foco="pernas">Pernas</button>
+        <button type="button" data-foco="bracos">Braços</button>
+        <button type="button" data-foco="culote">Culote e celulite</button>
+        <button type="button" data-foco="joelhos">Tenho dor no joelho</button>
+      </div>
+      <p class="foco-res" id="focoRes" aria-live="polite" hidden></p>
+    </section>
+
+    <section class="block dentro">
+      <h3>Veja por dentro</h3>
+      <p>É assim que o seu plano aparece no celular, logo depois da compra.</p>
+      <div class="dentro-row">
+        <figure><img src="img/dentro-hoje.webp" width="440" height="749" loading="lazy" alt="Tela do dia com café da manhã, almoço, lanche, jantar e treino"><figcaption>O seu dia, passo a passo</figcaption></figure>
+        <figure><img src="img/dentro-treino.webp" width="440" height="749" loading="lazy" alt="Treino A de 15 minutos com os exercícios"><figcaption>Treinos guiados de 15 minutos</figcaption></figure>
+        <figure><img src="img/dentro-cardapio.webp" width="440" height="749" loading="lazy" alt="Cardápio com o jeito de montar o prato"><figcaption>Cardápio com comida de mercado</figcaption></figure>
+      </div>
+      <p class="dentro-nota">Telas reais da área de membros. Arraste para o lado.</p>
+    </section>
+
+    <div class="offer" id="oferta">
+      <h2>Tudo o que você recebe</h2>
+      <p class="for" id="ofertaFor">O plano completo, com todos os treinos liberados</p>
+      <ul class="offer-list">
+        <li><div><b>Protocolo Corpo Leve 28</b><p>O que fazer em cada um dos 28 dias</p></div><span class="v">R$ 27</span></li>
+        <li><div><b>Cardápio Emagrecedor</b><p>Receitas simples e lista de compras de mercado</p></div><span class="v">R$ 17</span></li>
+        <li><div><b>8 treinos em casa</b><p class="treinos-lista"><span data-t="barriga">Barriga Seca</span>, <span data-t="papada">Adeus Papada</span>, <span data-t="pernas">Pernas Leves</span>, <span data-t="bracos">Braços Firmes</span>, <span data-t="culote">Culote e Celulite</span>, <span data-t="joelhos">Sem Impacto</span>, <span data-t="energia">Energia da Manhã</span> e <span data-t="expressa">Versão Expressa</span></p></div><span class="v">R$ 80</span></li>
+        <li><div><b>SOS Fome Emocional</b><p>O que fazer quando bate a vontade de doce</p></div><span class="v">R$ 9</span></li>
+      </ul>
+      <div class="price">
+        <div class="de">Valor total: <s>R$ 133,00</s></div>
+        <div class="por">R$ 19,90</div>
+        <div class="parc">Pagamento único, no Pix ou no cartão</div>
+        <div class="per-day">Menos de R$ 0,72 por dia de plano</div>
+      </div>
+      <a class="btn btn-buy" href="https://pay.cakto.com.br/afwjbbg_1411334" data-checkout>Quero meu plano agora<small>Acesso imediato no seu e-mail</small></a>
+      <div class="trust"><span>Compra segura</span><span>Acesso pelo celular</span><span>Garantia de 7 dias</span></div>
+    </div>
+
+    <section class="block guarantee">
+      <div class="seal"><strong>7</strong><span>dias de garantia</span></div>
+      <div><h3>Risco zero</h3><p>Siga o plano por 7 dias. Se não gostar, você pede o reembolso e recebe 100% de volta.</p></div>
+    </section>
+
+    <section class="block fases-mini">
+      <h3>Como funcionam os 28 dias</h3>
+      <ol>
+        <li><span>Semana 1</span><b>Arrancada</b></li>
+        <li><span>Semana 2</span><b>Queima</b></li>
+        <li><span>Semana 3</span><b>Firmeza</b></li>
+        <li><span>Semana 4</span><b>Manutenção</b></li>
+      </ol>
+    </section>
+
+    <section class="block">
+      <h3>Perguntas frequentes</h3>
+      <details><summary>Preciso de academia?</summary><p>Não. Todos os treinos são feitos em casa, sem equipamento, em 5 a 15 minutos.</p></details>
+      <details><summary>Vou passar fome?</summary><p>Não. O cardápio usa comida de verdade, em porções que saciam. Nada de shakes nem dietas malucas.</p></details>
+      <details><summary>Tenho mais de 50 anos. Funciona para mim?</summary><p>Sim. Tem o Treino Sem Impacto, para quem tem dor nos joelhos ou nas costas, e o cardápio serve para o corpo da mulher em todas as fases.</p></details>
+      <details><summary>Como recebo o acesso?</summary><p>No seu e-mail, logo após a confirmação do pagamento. Você acessa pelo celular.</p></details>
+    </section>
+
+    <a class="btn btn-buy" href="https://pay.cakto.com.br/afwjbbg_1411334" data-checkout>Começar meu plano hoje<small>R$ 19,90, pagamento único</small></a>
+
+    <p class="disclaimer">Resultados variam de pessoa para pessoa e dependem de seguir cada etapa. Este conteúdo não substitui acompanhamento médico ou nutricional. Gestantes, lactantes e pessoas com condições de saúde devem consultar um profissional antes de começar. Este site não faz parte do Facebook nem da Meta.</p>
+    <footer class="foot"><a href="termos">Termos de uso</a><a href="privacidade">Política de privacidade</a></footer>
   </main>
+
+  <div class="sticky-buy" id="sticky"><a class="btn btn-buy" href="https://pay.cakto.com.br/afwjbbg_1411334" data-checkout>Quero meu plano</a></div>
 
   <script src="config.js"></script>
   <script src="tracking.js"></script>
-  <script src="quiz.js"></script>
-  <script src="app.js"></script>
+  <script src="vsl-player.js"></script>
+  <script src="vendas.js"></script>
 </body>
 </html>
