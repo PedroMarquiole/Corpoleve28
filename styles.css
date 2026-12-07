@@ -670,3 +670,12 @@ body.vendas #app { padding-bottom: 110px; }
 .sticky-buy .btn small { font-size: 12px; }
 /* Vídeo um pouco menor para o "Toque para ouvir" ficar acima do botão fixo na primeira tela */
 .topo-fixo .vsl.v { width: min(100%, 340px, calc(58vh * 9 / 16)); }
+
+/* ---------- Persuasão no preço ---------- */
+.vsl-seguro { text-align: center; color: #B7A5BD; font-size: 13px; margin-top: 4px; }
+.bonus { display: inline-block; font-size: 10px; font-weight: 800; text-transform: uppercase; letter-spacing: .04em; color: #fff; background: var(--berry); padding: 2px 7px; border-radius: 10px; vertical-align: 2px; margin-right: 4px; }
+.passos { list-style: none; counter-reset: p; display: grid; gap: 10px; margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--line); }
+.passos li { counter-increment: p; display: grid; grid-template-columns: 30px 1fr; column-gap: 10px; align-items: start; }
+.passos li::before { content: counter(p); grid-row: span 2; width: 30px; height: 30px; border-radius: 50%; background: var(--aub); color: var(--champ); display: grid; place-items: center; font-weight: 800; font-size: 14px; }
+.passos b { font-size: 15px; }
+.passos span { color: var(--soft); font-size: 13px; }
