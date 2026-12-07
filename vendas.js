@@ -1,235 +1,54 @@
+// Página de vendas (index.html). O conteúdo é HTML fixo; aqui só entram o player do vídeo,
+// os eventos do Pixel, as UTMs nos botões de compra e o botão fixo no rodapé.
 (() => {
-  const C = window.FUNIL_CONFIG, STEPS = window.QUIZ_STEPS, MOD = window.MODULOS, ZONAS = window.ZONAS;
-  const $ = (s, el = document) => el.querySelector(s);
-  const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-  // Rastreamento (tracking.js): Pixel, UTMs e clique de compra
-  const T = window.CL28 || { track() {}, trackStd() {}, ligarCheckout() {}, checkoutUrl: () => C.checkoutUrl, precoNum: 0 };
-  const track = T.track;
+  const C = window.FUNIL_CONFIG || {};
+  const $ = s => document.querySelector(s);
+  const T = window.CL28 || { track() {}, trackStd() {}, ligarCheckout() {}, precoNum: 0 };
+
   T.trackStd("ViewContent", { content_name: "Corpo Leve 28", value: T.precoNum, currency: "BRL" });
-  // A versão sem JavaScript (HTML fixo) sai quando a página personalizada é montada
-  const estatico = document.getElementById("estatico"); if (estatico) estatico.remove();
 
-  // ---------- Dados do quiz (se ela passou por ele) ----------
-  let dados = null;
-  for (const st of [() => sessionStorage, () => localStorage]) {
-    try {
-      const d = JSON.parse(st().getItem("cl28_quiz"));
-      if (d && Date.now() - d.ts < 14 * 864e5) { dados = d; break; }
-    } catch (e) {}
-  }
-  const params = new URLSearchParams(location.search);
-  const answers = (dados && dados.answers) || {};
-  const nomeRaw = (dados && dados.nome) || params.get("n") || "";
-  const nome = esc(nomeRaw.slice(0, 20));
-  const fezQuiz = !!(dados && dados.answers && (dados.answers.peso || dados.answers.obstaculo));
-
-  const has = (id, txt) => (answers[id] || []).some(a => a.includes(txt));
-  const area = id => (answers.areas || []).includes(id);
-
-  function computeMods() {
-    const s = new Set(Object.keys(MOD).filter(k => MOD[k].fixo));
-    (answers.areas || []).forEach(z => { const zz = ZONAS.find(x => x.id === z); if (zz) s.add(zz.mod); });
-    STEPS.forEach(st => {
-      if (!st.options) return;
-      (answers[st.id] || []).forEach(l => { const o = st.options.find(o => o.label === l); if (o && o.mod) s.add(o.mod); });
-    });
-    // Sem quiz: mostra o plano completo mais comum
-    if (!fezQuiz) ["barriga", "papada", "pernas", "doce"].forEach(m => s.add(m));
-    return Object.keys(MOD).filter(k => s.has(k));
-  }
-  function perfil() {
-    if (!fezQuiz) return null;
-    if (has("obstaculo", "doce") || has("obstaculo", "ansiedade")) return "Fome Emocional";
-    if (has("obstaculo", "engordo de novo")) return "Efeito Sanfona";
-    if (has("obstaculo", "tempo")) return "Rotina Corrida";
-    return "Passo a Passo";
-  }
-
-  const mods = computeMods();
-  const yours = mods.filter(m => !MOD[m].fixo);
-  const total = mods.reduce((s, m) => s + MOD[m].valor, 0);
-  const pf = perfil();
-  const rodape = [["termosUrl", "Termos de uso"], ["privacidadeUrl", "Política de privacidade"], ["contatoUrl", "Contato"]]
-    .filter(([k]) => C[k]).map(([k, t]) => `<a href="${esc(C[k])}">${t}</a>`).join("");
-  const formaPagamento = C.parcelas ? "ou " + esc(C.parcelas) : "Pagamento único, no Pix ou no cartão";
-  // Só mostra depoimentos preenchidos de verdade (os de exemplo ficam escondidos)
-  const depoimentos = (C.depoimentos || []).filter(d => d && d.texto && !/Cole aqui/i.test(d.texto) && !/00 anos/.test(d.nome || ""));
-  const lista = arr => arr.length > 1 ? arr.slice(0, -1).join(", ") + " e " + arr[arr.length - 1] : arr[0] || "";
-
-  // ---------- Topo + VSL ----------
-  // Vídeo real (Vturb/Panda/YouTube) tem prioridade; sem ele, entra a VSL animada
-  const usaMp4 = !C.vslEmbedHtml && C.vslMp4 && window.VSLPlayer;
-  const usaAnimada = !C.vslEmbedHtml && !C.vslMp4 && !C.vslUrl && C.vslAnimada !== false && window.VSLAnimada;
-  function vslHtml() {
-    if (C.vslEmbedHtml) return C.vslEmbedHtml;
-    if (usaMp4) return `<div id="vslOwn"></div>`;
-    if (C.vslUrl) return `<iframe src="${esc(C.vslUrl)}" title="Vídeo de apresentação" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>`;
-    if (usaAnimada) return `<div id="vslAnim"></div>`;
-    return `<div class="vsl-empty"><span>Seu vídeo de vendas aparece aqui</span><small>Configure vslUrl ou vslEmbedHtml em config.js</small></div>`;
-  }
-  // Resultado do teste (mesma conta usada no quiz)
-  const sonhoStep = STEPS.find(s => s.id === "sonho");
-  const sonhoOpt = sonhoStep && sonhoStep.options.find(o => o.label === (answers.sonho || [])[0]);
-  let resumoHtml = "";
-  if (fezQuiz && answers.altura && answers.meta && answers.meta < answers.peso) {
-    const { altura, peso, meta } = answers;
-    const imc = peso / Math.pow(altura / 100, 2);
-    const faixa = imc < 18.5 ? "abaixo do peso" : imc < 25 ? "peso normal" : imc < 30 ? "sobrepeso" : imc < 35 ? "obesidade grau I" : imc < 40 ? "obesidade grau II" : "obesidade grau III";
-    resumoHtml = `
-    <section class="block resumo">
-      <h3>Seu IMC: ${imc.toFixed(1).replace(".", ",")}, ${faixa}</h3>
-      <div class="imc-bar" style="--pos:${Math.max(12, Math.min(88, ((imc - 15) / 30) * 100))}%"><div class="imc-pin">${nomeRaw && nomeRaw.length <= 12 ? nome : "Você"}</div><div class="imc-dot"></div></div>
-      <div class="imc-legend"><span style="left:0;transform:none">Abaixo</span><span style="left:23%">Normal</span><span style="left:42%">Sobrepeso</span><span style="left:75%">Obesidade</span></div>
-      <div class="proj-stats">
-        <div><strong>${meta} kg</strong><span>sua meta</span></div>
-        <div><strong class="sm">0,5 a 1 kg</strong><span>por semana: ritmo saudável de referência</span></div>
-      </div>
-      ${sonhoOpt ? `<p class="proj-dream">${nome ? nome + ", o" : "O"} seu plano começa hoje rumo a: ${sonhoOpt.frase}.</p>` : ""}
-      <p class="resumo-nota">Resultados variam de pessoa para pessoa e dependem de seguir cada etapa.</p>
-    </section>`;
-  }
-  const perfilDesc = pf && window.PERFIS ? window.PERFIS[pf] : "";
-  const ofertaJaAberta = (() => { try { return sessionStorage.getItem("cl28_revelado") === "1"; } catch (e) { return false; } })();
-  $("#topo").innerHTML = `
-    <div class="vsl-head">
-      ${pf ? `<p class="kicker">Seu resultado está pronto</p>
-      <h1 class="h1-res">${nome ? nome + ", seu" : "Seu"} perfil é <span class="hl">${pf}</span></h1>
-      ${perfilDesc ? `<p class="vsl-desc">${perfilDesc}</p>` : ""}
-      <p class="vsl-cmd">Assista: o vídeo mostra como funciona o plano de 28 dias. Seu plano está logo abaixo.</p>`
-      : `<h1>${nome ? nome + ", veja" : "Veja"} como emagrecer em casa, sem passar fome <span class="h1-sub">(o plano de 28 dias)</span></h1>
-      <p class="vsl-cmd">${C.vslDelaySegundos ? "Assista até o final: o seu plano aparece logo abaixo do vídeo." : "Assista ao vídeo e veja o seu plano logo abaixo."}</p>`}
-    </div>
-    <div class="vsl ${C.vslFormato === "horizontal" ? "h" : "v"}">${vslHtml()}</div>
-    <a class="btn btn-buy vsl-buy" href="#" data-checkout id="vslBuy" ${ofertaJaAberta || !C.vslDelaySegundos ? "" : "hidden"}>Quero meu plano</a>
-    <p class="vsl-preco">De <s>R$ ${total}</s> por <b>R$ ${C.precoPor}</b> · garantia de ${C.garantiaDias} dias</p>
-    <ul class="vsl-ganhos">
-      <li>Cardápio com comida de mercado, sem passar fome</li>
-      <li>Treinos de 15 minutos em casa, sem academia</li>
-      <li>Acesso imediato no celular, logo após a compra</li>
-    </ul>
-    ${ofertaJaAberta || !C.vslDelaySegundos ? "" : `<div class="vsl-teaser" id="vslTeaser">
-      <span class="lock" aria-hidden="true"></span>
-      <div><b>Seu plano de 28 dias será liberado durante o vídeo</b><span>Continue assistindo para ver a condição especial de quem fez o teste.</span></div>
-    </div>`}`;
-  if (resumoHtml) $("#topo").insertAdjacentHTML("afterend", resumoHtml);
-  if (usaMp4) {
+  // Player próprio (começa mudo, "toque para ouvir", marca 25/50/75% no Pixel). Sem JS fica o <video> com controles.
+  const box = $("#vslBox");
+  if (box && C.vslMp4 && window.VSLPlayer) {
+    box.innerHTML = '<div id="vslOwn"></div>';
     window.VSLPlayer.montar($("#vslOwn"), {
       src: C.vslMp4, poster: C.vslCapa || "",
-      onPlay: () => track("VSLPlay"),
-      onMarco: p => track("VSL" + p),
-      onTime: t => { if (C.vslDelaySegundos && t >= C.vslDelaySegundos) revelar(); },
-      onEnd: () => { track("VSLEnd"); revelar(); },
-      onError: () => revelar(),   // vídeo não carregou: mostra a oferta mesmo assim
-    });
-  }
-  if (usaAnimada) {
-    window.VSLAnimada.montar($("#vslAnim"), {
-      onPlay: () => track("VSLPlay"),
-      onTime: t => { if (C.vslDelaySegundos && t >= C.vslDelaySegundos) revelar(); },
-      onEnd: () => { track("VSLEnd"); revelar(); },
-    });
-  }
-  if (C.vslEmbedHtml) {
-    document.querySelectorAll("#topo .vsl script").forEach(old => {
-      const s = document.createElement("script");
-      [...old.attributes].forEach(a => s.setAttribute(a.name, a.value));
-      s.text = old.textContent;
-      old.replaceWith(s);
+      onPlay: () => T.track("VSLPlay"),
+      onMarco: p => T.track("VSL" + p),
+      onEnd: () => T.track("VSLEnd"),
     });
   }
 
-  // ---------- Conteúdo depois do vídeo ----------
-  const ofertaHtml = (id, titulo) => `
-    <div class="offer" id="${id}">
-      <h2>${titulo}</h2>
-      <p class="for">${fezQuiz ? `Montado com as suas respostas${nome ? ", " + nome : ""}` : "Tudo o que você precisa para os próximos 28 dias"}</p>
-      <ul class="offer-list">
-        ${mods.map(m => `<li class="${MOD[m].fixo || !fezQuiz ? "" : "yours"}"><div><b>${MOD[m].nome}</b></div><span class="v">R$ ${MOD[m].valor}</span></li>`).join("")}
-      </ul>
-      <div class="price">
-        <div class="de">Valor total: <s>R$ ${total},00</s></div>
-        <div class="por">R$ ${C.precoPor}</div>
-        <div class="parc">${formaPagamento}</div>
-        <div class="per-day">Menos de R$ ${(Math.ceil(parseFloat(String(C.precoPor).replace(",", ".")) / 28 * 100) / 100).toFixed(2).replace(".", ",")} por dia de plano</div>
-      </div>
-      <a class="btn btn-buy" href="#" data-checkout>Quero meu plano agora<small>Acesso imediato no seu e-mail</small></a>
-      <div class="trust"><span>Compra segura</span><span>Acesso pelo celular</span><span>Garantia de ${C.garantiaDias} dias</span></div>
-    </div>`;
-
-  $("#depois").innerHTML = `
-    <section class="block dentro">
-      <h3>Veja por dentro</h3>
-      <p>É assim que o seu plano aparece no celular, logo depois da compra.</p>
-      <div class="dentro-row">
-        <figure><img src="img/dentro-hoje.webp" width="440" height="749" loading="lazy" alt="Tela do dia com café da manhã, almoço, lanche, jantar e treino"><figcaption>O seu dia, passo a passo</figcaption></figure>
-        <figure><img src="img/dentro-treino.webp" width="440" height="749" loading="lazy" alt="Treino A de 15 minutos com os exercícios"><figcaption>Treinos guiados de 15 minutos</figcaption></figure>
-        <figure><img src="img/dentro-cardapio.webp" width="440" height="749" loading="lazy" alt="Cardápio com o jeito de montar o prato"><figcaption>Cardápio com comida de mercado</figcaption></figure>
-      </div>
-      <p class="dentro-nota">Telas reais da área de membros. Arraste para o lado.</p>
-    </section>
-
-    ${ofertaHtml("oferta1", "O seu plano completo")}
-
-    <section class="block guarantee">
-      <div class="seal"><strong>${C.garantiaDias}</strong><span>dias de garantia</span></div>
-      <div><h3>Risco zero</h3><p>Siga o plano por ${C.garantiaDias} dias. Se não gostar, você pede o reembolso e recebe 100% de volta.</p></div>
-    </section>
-
-    ${depoimentos.length ? `<section class="block">
-      <h3>Quem já começou</h3>
-      ${depoimentos.map(d => `<div class="depo"><div class="stars" aria-label="5 estrelas">★★★★★</div><p>"${esc(d.texto)}"</p><div class="nome">${esc(d.nome)}</div>${d.resultado ? `<span class="res">${esc(d.resultado)}</span>` : ""}</div>`).join("")}
-    </section>` : ""}
-
-    <section class="block fases-mini">
-      <h3>Como funcionam os 28 dias</h3>
-      <ol>
-        <li><span>Semana 1</span><b>Arrancada</b></li>
-        <li><span>Semana 2</span><b>Queima</b></li>
-        <li><span>Semana 3</span><b>Firmeza</b></li>
-        <li><span>Semana 4</span><b>Manutenção</b></li>
-      </ol>
-    </section>
-
-    <section class="block">
-      <h3>Perguntas frequentes</h3>
-      <details><summary>Preciso de academia?</summary><p>Não. Todos os treinos são feitos em casa, sem equipamento, em 10 a 20 minutos.</p></details>
-      <details><summary>Vou passar fome?</summary><p>Não. O cardápio usa comida de verdade, em porções que saciam. Nada de shakes nem dietas malucas.</p></details>
-      <details><summary>Tenho mais de 50 anos. Funciona para mim?</summary><p>Sim. Os treinos são de baixo impacto e o cardápio foi pensado para o corpo da mulher em todas as fases.</p></details>
-      <details><summary>Como recebo o acesso?</summary><p>No seu e-mail, logo após a confirmação do pagamento. Você acessa pelo celular.</p></details>
-    </section>
-
-    <a class="btn btn-buy" href="#" data-checkout>Começar meu plano hoje<small>R$ ${C.precoPor}, ${C.parcelas ? "ou " + C.parcelas : "pagamento único"}</small></a>
-
-    <p class="disclaimer">Resultados variam de pessoa para pessoa e dependem de seguir cada etapa. Este conteúdo não substitui acompanhamento médico ou nutricional. Gestantes, lactantes e pessoas com condições de saúde devem consultar um profissional antes de começar. Este site não faz parte do Facebook nem da Meta.</p>
-    ${rodape ? `<footer class="foot">${rodape}</footer>` : ""}`;
-
-  // ---------- Revelação da oferta (delay do VSL) ----------
-  function revelar() {
-    const d = $("#depois");
-    if (!d.hidden) return;
-    d.hidden = false;
-    const tz = $("#vslTeaser"); if (tz) tz.hidden = true;
-    const vb = $("#vslBuy"); if (vb) vb.hidden = false;
-    try { sessionStorage.setItem("cl28_revelado", "1"); } catch (e) {}
-    track("OfferRevealed");
-    initDepois();
+  // Escolha de foco (1 toque): destaca o treino na oferta e lembra a escolha
+  const FOCOS = {
+    barriga: ["Barriga Seca", "12 minutos"], papada: ["Adeus Papada", "5 minutos"], pernas: ["Pernas Leves", "10 minutos"],
+    bracos: ["Braços Firmes", "10 minutos"], culote: ["Culote e Celulite", "12 minutos"], joelhos: ["Treino Sem Impacto", "12 minutos"],
+  };
+  const CHAVE_FOCO = "cl28_foco";
+  function escolher(id, doClique) {
+    const f = FOCOS[id]; if (!f) return;
+    document.querySelectorAll("[data-foco]").forEach(b => b.classList.toggle("on", b.dataset.foco === id));
+    document.querySelectorAll("[data-t]").forEach(t => t.classList.toggle("on", t.dataset.t === id));
+    const res = $("#focoRes");
+    res.innerHTML = `<b>Ótimo!</b> O treino <b>${f[0]}</b> (${f[1]}) está no seu plano, junto com o cardápio sem passar fome e os outros treinos.`;
+    res.hidden = false;
+    const pf = $("#ofertaFor"); if (pf) pf.textContent = `Com o treino ${f[0]} para o seu foco e todos os outros liberados.`;
+    try { localStorage.setItem(CHAVE_FOCO, id); } catch (e) {}
+    if (doClique) T.track("FocoEscolhido", { foco: id });
   }
-  let jaViu = false;
-  try { jaViu = sessionStorage.getItem("cl28_revelado") === "1"; } catch (e) {}
-  if (!C.vslDelaySegundos || jaViu) revelar();
-  // Vídeo de fora (Vturb/YouTube): conta a partir da abertura da página. Player próprio ou animado: conta o tempo do vídeo.
-  else if (!usaMp4 && !usaAnimada) setTimeout(revelar, C.vslDelaySegundos * 1000);
+  document.querySelectorAll("[data-foco]").forEach(b => b.addEventListener("click", () => escolher(b.dataset.foco, true)));
+  try { const salvo = localStorage.getItem(CHAVE_FOCO); if (salvo) escolher(salvo, false); } catch (e) {}
 
-  function initDepois() {
-    T.ligarCheckout();   // link com UTMs + evento de compra antes de sair da página
-    const sticky = $("#sticky"), alvos = [...document.querySelectorAll(".offer, #depois > .btn-buy, .vsl, #vslBuy")];
+  // Links de compra com UTMs + InitiateCheckout antes de sair da página
+  T.ligarCheckout();
+
+  // Botão fixo no rodapé: aparece quando nenhum outro botão de compra está na tela
+  const sticky = $("#sticky");
+  if (sticky && "IntersectionObserver" in window) {
     const vis = new Set();
     const upd = () => sticky.classList.toggle("show", !vis.size && window.scrollY > 400);
     const io = new IntersectionObserver(es => { es.forEach(e => e.isIntersecting ? vis.add(e.target) : vis.delete(e.target)); upd(); });
-    alvos.forEach(b => io.observe(b));
+    document.querySelectorAll("main .btn-buy, .vsl").forEach(b => io.observe(b));
     window.addEventListener("scroll", upd, { passive: true });
-    window.addEventListener("resize", upd, { passive: true });
   }
-
-  if (/exemplo\.com/.test(C.checkoutUrl || "")) console.warn("Troque checkoutUrl em config.js pelo link real do seu checkout.");
 })();

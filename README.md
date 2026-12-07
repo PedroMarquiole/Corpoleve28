@@ -3,22 +3,20 @@
 Site estático (HTML/CSS/JS), sem build. Pronto para a Vercel.
 
 ## Fluxo
-Anúncio → `index.html` (capa + quiz de 6 passos + resultado) → `vendas.html` (VSL + oferta) → checkout
+Anúncio → `index.html` (vídeo + oferta, página única) → checkout. `/vendas` redireciona para `/`.
 
 ## Arquivos
-- `config.js` — preço, checkout, VSL, links do rodapé, pixel, webhook, depoimentos
-- `quiz.js` — perguntas, módulos do plano e zonas do mapa do corpo
-- `app.js` — capa e quiz
+- `config.js` — preço, checkout, vídeo, links do rodapé, pixel
+- `index.html` — página de vendas (HTML fixo; os links do checkout também estão aqui)
 - `tracking.js` — Pixel do Meta, UTMs e clique de compra (todas as páginas)
-- `vendas.js` — página de vendas personalizada com as respostas do quiz
-- `styles.css` — visual das duas páginas
+- `vendas.js` — player do vídeo, eventos do Pixel e botão fixo
+- `styles.css` — visual
 - `vsl/roteiro-vsl.md` — roteiro da VSL
 
 ## Antes de rodar anúncio (config.js)
 - `checkoutUrl`: link do checkout da Cakto
-- `vslMp4` / `vslDelaySegundos`: vídeo e segundo em que o preço é falado
+- `vslMp4`: vídeo
 - `privacidade.html` e `termos.html`: páginas exigidas pelo Meta (links no rodapé)
-- `depoimentos`: só reais e autorizados (os de exemplo ficam escondidos automaticamente)
 - `pixelMeta`: ID do Pixel
 
 Rodar local: `npx serve .`
