@@ -679,3 +679,14 @@ body.vendas #app { padding-bottom: 110px; }
 .passos li::before { content: counter(p); grid-row: span 2; width: 30px; height: 30px; border-radius: 50%; background: var(--aub); color: var(--champ); display: grid; place-items: center; font-weight: 800; font-size: 14px; }
 .passos b { font-size: 15px; }
 .passos span { color: var(--soft); font-size: 13px; }
+
+/* ---------- Organização: títulos de seção iguais, subtítulos e semanas ---------- */
+.sec-t { font-size: 22px; line-height: 1.2; margin-bottom: 6px; }
+.block > p:first-of-type, .offer .for { color: var(--soft); }
+.sub-t { font-size: 15px; font-weight: 800; text-transform: uppercase; letter-spacing: .04em; color: var(--soft); margin: 20px 0 10px; }
+.semanas { list-style: none; display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+.semanas li { background: var(--bg); border-radius: 12px; padding: 10px 12px; display: grid; gap: 2px; }
+.semanas span { font-size: 11px; font-weight: 800; color: var(--soft); text-transform: uppercase; letter-spacing: .04em; }
+.semanas b { font-size: 16px; }
+.passos { border-top: 0; padding-top: 0; margin-top: 0; }
+.offer .btn-buy { margin-bottom: 4px; }
