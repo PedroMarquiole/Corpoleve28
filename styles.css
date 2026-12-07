@@ -664,3 +664,9 @@ body.vendas .btn-buy:active { animation: none; transform: scale(.98); }
 .fecho { text-align: center; padding: 8px 6px 14px; }
 .fecho h2 { font-size: 24px; margin-bottom: 6px; }
 .fecho p { color: var(--soft); }
+
+/* Botão fixo visível desde a primeira tela: espaço no fim da página para não cobrir o rodapé */
+body.vendas #app { padding-bottom: 110px; }
+.sticky-buy .btn small { font-size: 12px; }
+/* Vídeo um pouco menor para o "Toque para ouvir" ficar acima do botão fixo na primeira tela */
+.topo-fixo .vsl.v { width: min(100%, 340px, calc(58vh * 9 / 16)); }

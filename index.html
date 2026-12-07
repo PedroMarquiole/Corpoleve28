@@ -34,9 +34,8 @@
   <main id="app">
     <section class="topo-fixo">
       <div class="vsl-head">
-        <p class="kicker">Para a mulher que já tentou de tudo</p>
         <h1>Emagreça em casa, sem passar fome e sem academia</h1>
-        <p class="vsl-cmd">Ligue o som: o vídeo mostra o erro que faz quase toda dieta falhar na segunda semana.</p>
+        <p class="vsl-cmd">Já tentou de tudo? Ligue o som: o vídeo mostra o erro que faz quase toda dieta falhar.</p>
       </div>
       <div class="vsl v" id="vslBox"><video src="vsl.mp4" poster="capa-vsl.webp" controls playsinline preload="none"></video></div>
       <a class="btn btn-buy vsl-buy" href="https://pay.cakto.com.br/afwjbbg_1411334" data-checkout>Quero meu plano</a>
@@ -49,7 +48,7 @@
     </section>
 
     <!-- Escolha de 1 toque (substitui o quiz): não trava nada, só ajusta a oferta -->
-    <section class="block foco" id="foco">
+    <section class="block foco" id="foco" data-secao="foco">
       <h3>Qual área você quer trabalhar primeiro?</h3>
       <p>Toque e veja o treino do plano feito para ela.</p>
       <div class="foco-chips">
@@ -63,7 +62,7 @@
       <p class="foco-res" id="focoRes" aria-live="polite" hidden></p>
     </section>
 
-    <section class="block dentro">
+    <section class="block dentro" data-secao="dentro">
       <h3>Veja por dentro</h3>
       <p>É assim que o seu plano aparece no celular, logo depois da compra.</p>
       <div class="dentro-row">
@@ -74,7 +73,7 @@
       <p class="dentro-nota">Telas reais da área de membros. Arraste para o lado.</p>
     </section>
 
-    <section class="block compara">
+    <section class="block compara" data-secao="comparacao">
       <h3>Por que desta vez é diferente</h3>
       <div class="compara-tab" role="table">
         <div class="compara-head" role="row"><span role="columnheader">Dieta comum</span><span role="columnheader">Corpo Leve 28</span></div>
@@ -94,7 +93,7 @@
         <li><div><b>8 treinos em casa</b><p class="treinos-lista"><span data-t="barriga">Barriga Seca</span>, <span data-t="papada">Adeus Papada</span>, <span data-t="pernas">Pernas Leves</span>, <span data-t="bracos">Braços Firmes</span>, <span data-t="culote">Culote e Celulite</span>, <span data-t="joelhos">Sem Impacto</span>, <span data-t="energia">Energia da Manhã</span> e <span data-t="expressa">Versão Expressa</span></p></div><span class="v">R$ 80</span></li>
         <li><div><b>SOS Fome Emocional</b><p>O que fazer quando bate a vontade de doce</p></div><span class="v">R$ 9</span></li>
       </ul>
-      <div class="price">
+      <div class="price" data-secao="preco">
         <div class="de">Valor total: <s>R$ 133,00</s></div>
         <div class="por">R$ 19,90</div>
         <div class="parc">Pagamento único, no Pix ou no cartão</div>
@@ -104,7 +103,7 @@
       <div class="trust"><span>Compra segura</span><span>Acesso pelo celular</span><span>Garantia de 7 dias</span></div>
     </div>
 
-    <section class="block guarantee">
+    <section class="block guarantee" data-secao="garantia">
       <div class="seal"><strong>7</strong><span>dias de garantia</span></div>
       <div><h3>Teste por 7 dias sem risco</h3><p>Entre, veja o cardápio, faça os treinos. Se não gostar por qualquer motivo, é só pedir o reembolso em até 7 dias e você recebe 100% do valor de volta.</p></div>
     </section>
@@ -128,7 +127,7 @@
       <details><summary>Como recebo o acesso?</summary><p>No seu e-mail, logo após a confirmação do pagamento. Você acessa pelo celular.</p></details>
     </section>
 
-    <section class="fecho">
+    <section class="fecho" data-secao="final">
       <h2>O seu dia 1 já está pronto</h2>
       <p>O cardápio de hoje e o primeiro treino de 15 minutos estão te esperando no celular. Você só precisa começar.</p>
     </section>
@@ -138,7 +137,7 @@
     <footer class="foot"><a href="termos">Termos de uso</a><a href="privacidade">Política de privacidade</a></footer>
   </main>
 
-  <div class="sticky-buy" id="sticky"><a class="btn btn-buy" href="https://pay.cakto.com.br/afwjbbg_1411334" data-checkout>Quero meu plano</a></div>
+  <div class="sticky-buy show" id="sticky"><a class="btn btn-buy" href="https://pay.cakto.com.br/afwjbbg_1411334" data-checkout>Quero meu plano<small>R$ 19,90 · garantia de 7 dias</small></a></div>
 
   <script src="config.js"></script>
   <script src="tracking.js"></script>
