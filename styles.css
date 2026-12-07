@@ -652,3 +652,15 @@ body.vendas .btn-buy:active { animation: none; transform: scale(.98); }
 .foco-chips button.on { background: var(--aub); color: #fff; border-color: var(--aub); }
 .foco-res { margin-top: 12px; padding: 12px 14px; border-radius: 14px; background: var(--bg); font-size: 15px; }
 .treinos-lista span.on { color: var(--aub); font-weight: 800; background: var(--champ); padding: 0 5px; border-radius: 6px; }
+
+/* ---------- Persuasão: subtítulo, comparação e fechamento ---------- */
+.vsl-sub { color: #E9DEEC; font-size: 16px; margin-top: 8px; }
+.compara-tab { display: grid; gap: 6px; margin-top: 12px; }
+.compara-tab > div { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.compara-tab span { padding: 10px 11px; border-radius: 12px; font-size: 14px; line-height: 1.35; }
+.compara-tab span:first-child { background: var(--bg); color: var(--soft); }
+.compara-tab span:last-child { background: rgba(243,201,139,.28); color: var(--aub); font-weight: 700; }
+.compara-head span { background: none !important; text-decoration: none !important; font-size: 12px !important; font-weight: 800 !important; text-transform: uppercase; letter-spacing: .04em; padding: 0 11px !important; }
+.fecho { text-align: center; padding: 8px 6px 14px; }
+.fecho h2 { font-size: 24px; margin-bottom: 6px; }
+.fecho p { color: var(--soft); }
