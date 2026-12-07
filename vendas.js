@@ -42,13 +42,24 @@
   // Links de compra com UTMs + InitiateCheckout antes de sair da página
   T.ligarCheckout();
 
-  // Botão fixo no rodapé: aparece quando nenhum outro botão de compra está na tela
+  // Botão fixo no rodapé: visível desde a primeira tela; some só quando outro botão de compra está na tela
   const sticky = $("#sticky");
   if (sticky && "IntersectionObserver" in window) {
     const vis = new Set();
-    const upd = () => sticky.classList.toggle("show", !vis.size && window.scrollY > 400);
-    const io = new IntersectionObserver(es => { es.forEach(e => e.isIntersecting ? vis.add(e.target) : vis.delete(e.target)); upd(); });
-    document.querySelectorAll("main .btn-buy, .vsl").forEach(b => io.observe(b));
-    window.addEventListener("scroll", upd, { passive: true });
+    const io = new IntersectionObserver(es => {
+      es.forEach(e => e.isIntersecting ? vis.add(e.target) : vis.delete(e.target));
+      sticky.classList.toggle("show", !vis.size);
+    }, { rootMargin: "0px 0px -90px 0px" });
+    document.querySelectorAll("main .btn-buy").forEach(b => io.observe(b));
+  }
+
+  // Até onde a pessoa rolou (1 evento por seção): mostra no Gerenciador de Eventos onde ela desiste
+  if ("IntersectionObserver" in window) {
+    const vistas = new Set();
+    const io2 = new IntersectionObserver(es => es.forEach(e => {
+      const s = e.target.dataset.secao;
+      if (e.isIntersecting && !vistas.has(s)) { vistas.add(s); io2.unobserve(e.target); T.track("ViuSecao", { secao: s }); }
+    }), { threshold: 0.4 });
+    document.querySelectorAll("[data-secao]").forEach(el => io2.observe(el));
   }
 })();
