@@ -629,3 +629,17 @@ body.vendas .btn-buy:active { animation: none; transform: scale(.98); }
 .dentro img { display: block; width: 100%; height: auto; border-radius: 18px; border: 1px solid var(--line); box-shadow: 0 10px 24px rgba(42,18,48,.14); background: #F7F4F9; }
 .dentro figcaption { margin-top: 8px; font-size: 13px; font-weight: 700; color: var(--ink); text-align: center; }
 .dentro .dentro-nota { margin-top: 2px; font-size: 12px; color: var(--soft); }
+
+/* ---------- Versão enxuta: preço e ganhos logo abaixo do botão do vídeo ---------- */
+.vsl-preco { text-align: center; color: #E9DEEC; font-size: 15px; margin-top: 12px; }
+.vsl-preco s { color: #B7A5BD; }
+.vsl-preco b { color: var(--champ); font-size: 18px; }
+.vsl-ganhos { list-style: none; display: grid; gap: 8px; margin: 14px auto 0; max-width: 340px; }
+.vsl-ganhos li { position: relative; padding-left: 26px; font-size: 15px; color: #E9DEEC; }
+.vsl-ganhos li::before { content: ""; position: absolute; left: 0; top: 3px; width: 17px; height: 17px; border-radius: 50%; background: rgba(243,201,139,.18) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4.5 8.3l2.3 2.3L11.5 6' fill='none' stroke='%23F3C98B' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E") center/100% no-repeat; }
+.offer-list li { padding-top: 9px; padding-bottom: 9px; align-items: center; }
+.offer-list li::before { top: 50%; transform: translateY(-50%); }
+.fases-mini ol { list-style: none; display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-top: 10px; }
+.fases-mini li { background: var(--bg); border-radius: 12px; padding: 10px 12px; display: grid; gap: 2px; }
+.fases-mini span { font-size: 11px; font-weight: 800; color: var(--soft); text-transform: uppercase; letter-spacing: .04em; }
+.fases-mini b { font-size: 16px; }

@@ -101,18 +101,15 @@
     </div>
     <div class="vsl ${C.vslFormato === "horizontal" ? "h" : "v"}">${vslHtml()}</div>
     <a class="btn btn-buy vsl-buy" href="#" data-checkout id="vslBuy" ${ofertaJaAberta || !C.vslDelaySegundos ? "" : "hidden"}>Quero meu plano</a>
-    <p class="vsl-note">${usaAnimada ? "Toque no vídeo para pausar. Leva menos de 4 minutos." : "Vídeo curto, menos de 4 minutos. Ligue o som do celular."}</p>
+    <p class="vsl-preco">De <s>R$ ${total}</s> por <b>R$ ${C.precoPor}</b> · garantia de ${C.garantiaDias} dias</p>
+    <ul class="vsl-ganhos">
+      <li>Cardápio com comida de mercado, sem passar fome</li>
+      <li>Treinos de 15 minutos em casa, sem academia</li>
+      <li>Acesso imediato no celular, logo após a compra</li>
+    </ul>
     ${ofertaJaAberta || !C.vslDelaySegundos ? "" : `<div class="vsl-teaser" id="vslTeaser">
       <span class="lock" aria-hidden="true"></span>
       <div><b>Seu plano de 28 dias será liberado durante o vídeo</b><span>Continue assistindo para ver a condição especial de quem fez o teste.</span></div>
-    </div>`}
-    ${fezQuiz ? "" : `<div class="vsl-learn">
-      <h2>O que você vai descobrir neste vídeo</h2>
-      <ul>
-        <li>O erro que faz quase toda dieta falhar na segunda semana</li>
-        <li>Como emagrecer em casa, sem passar fome e sem academia</li>
-        <li>O plano de 28 dias que cabe na sua rotina</li>
-      </ul>
     </div>`}`;
   if (resumoHtml) $("#topo").insertAdjacentHTML("afterend", resumoHtml);
   if (usaMp4) {
@@ -147,7 +144,7 @@
       <h2>${titulo}</h2>
       <p class="for">${fezQuiz ? `Montado com as suas respostas${nome ? ", " + nome : ""}` : "Tudo o que você precisa para os próximos 28 dias"}</p>
       <ul class="offer-list">
-        ${mods.map(m => `<li class="${MOD[m].fixo || !fezQuiz ? "" : "yours"}"><div><b>${MOD[m].nome}</b><p>${MOD[m].desc}</p></div><span class="v">R$ ${MOD[m].valor}</span></li>`).join("")}
+        ${mods.map(m => `<li class="${MOD[m].fixo || !fezQuiz ? "" : "yours"}"><div><b>${MOD[m].nome}</b></div><span class="v">R$ ${MOD[m].valor}</span></li>`).join("")}
       </ul>
       <div class="price">
         <div class="de">Valor total: <s>R$ ${total},00</s></div>
@@ -173,14 +170,9 @@
 
     ${ofertaHtml("oferta1", "O seu plano completo")}
 
-    <section class="sec">
-      <h2>Como funcionam os 28 dias</h2>
-      <ol class="phases">
-        <li><span>Semana 1</span><div><h3>Arrancada</h3><p>Cardápio emagrecedor e hábitos simples para começar bem, sem passar fome.</p></div></li>
-        <li><span>Semana 2</span><div><h3>Queima</h3><p>Treinos curtos em casa e ajustes na alimentação para manter o ritmo.</p></div></li>
-        <li><span>Semana 3</span><div><h3>Firmeza</h3><p>Treinos localizados para ${yours.length ? lista(yours.filter(m => ["barriga", "papada", "pernas", "bracos", "culote"].includes(m)).map(m => MOD[m].nome)) || "as áreas que você marcou" : "barriga, papada e pernas"}.</p></div></li>
-        <li><span>Semana 4</span><div><h3>Manutenção</h3><p>Tudo vira hábito, para você manter o que conquistou.</p></div></li>
-      </ol>
+    <section class="block guarantee">
+      <div class="seal"><strong>${C.garantiaDias}</strong><span>dias de garantia</span></div>
+      <div><h3>Risco zero</h3><p>Siga o plano por ${C.garantiaDias} dias. Se não gostar, você pede o reembolso e recebe 100% de volta.</p></div>
     </section>
 
     ${depoimentos.length ? `<section class="block">
@@ -188,9 +180,14 @@
       ${depoimentos.map(d => `<div class="depo"><div class="stars" aria-label="5 estrelas">★★★★★</div><p>"${esc(d.texto)}"</p><div class="nome">${esc(d.nome)}</div>${d.resultado ? `<span class="res">${esc(d.resultado)}</span>` : ""}</div>`).join("")}
     </section>` : ""}
 
-    <section class="block guarantee">
-      <div class="seal"><strong>${C.garantiaDias}</strong><span>dias de garantia</span></div>
-      <div><h3>Risco zero</h3><p>Siga o plano por ${C.garantiaDias} dias. Se não gostar, você pede o reembolso e recebe 100% de volta.</p></div>
+    <section class="block fases-mini">
+      <h3>Como funcionam os 28 dias</h3>
+      <ol>
+        <li><span>Semana 1</span><b>Arrancada</b></li>
+        <li><span>Semana 2</span><b>Queima</b></li>
+        <li><span>Semana 3</span><b>Firmeza</b></li>
+        <li><span>Semana 4</span><b>Manutenção</b></li>
+      </ol>
     </section>
 
     <section class="block">
@@ -198,10 +195,7 @@
       <details><summary>Preciso de academia?</summary><p>Não. Todos os treinos são feitos em casa, sem equipamento, em 10 a 20 minutos.</p></details>
       <details><summary>Vou passar fome?</summary><p>Não. O cardápio usa comida de verdade, em porções que saciam. Nada de shakes nem dietas malucas.</p></details>
       <details><summary>Tenho mais de 50 anos. Funciona para mim?</summary><p>Sim. Os treinos são de baixo impacto e o cardápio foi pensado para o corpo da mulher em todas as fases.</p></details>
-      <details><summary>Funciona para varizes?</summary><p>O módulo Pernas Leves traz exercícios que estimulam a circulação e ajudam a aliviar a sensação de peso nas pernas. Varizes devem ser avaliadas por um angiologista, e o plano é um complemento ao tratamento.</p></details>
-      <details><summary>Tenho um problema de saúde. Posso fazer?</summary><p>Converse com o seu médico antes de começar. Ele pode aprovar o plano ou ajustar o que for preciso para você.</p></details>
       <details><summary>Como recebo o acesso?</summary><p>No seu e-mail, logo após a confirmação do pagamento. Você acessa pelo celular.</p></details>
-      <details><summary>E se eu não gostar?</summary><p>Você tem ${C.garantiaDias} dias de garantia. É só pedir o reembolso.</p></details>
     </section>
 
     <a class="btn btn-buy" href="#" data-checkout>Começar meu plano hoje<small>R$ ${C.precoPor}, ${C.parcelas ? "ou " + C.parcelas : "pagamento único"}</small></a>
