@@ -21,7 +21,7 @@
   const answers = (dados && dados.answers) || {};
   const nomeRaw = (dados && dados.nome) || params.get("n") || "";
   const nome = esc(nomeRaw.slice(0, 20));
-  const fezQuiz = !!(dados && dados.answers && dados.answers.peso);
+  const fezQuiz = !!(dados && dados.answers && (dados.answers.peso || dados.answers.obstaculo));
 
   const has = (id, txt) => (answers[id] || []).some(a => a.includes(txt));
   const area = id => (answers.areas || []).includes(id);
@@ -159,17 +159,19 @@
       <div class="trust"><span>Compra segura</span><span>Acesso pelo celular</span><span>Garantia de ${C.garantiaDias} dias</span></div>
     </div>`;
 
-  const porque = `<p>Muitas mulheres já tentaram dieta restritiva, chá, shake e academia, e não conseguiram manter.</p>
-       <p>O motivo é simples: essas estratégias olham só para a balança. Dieta muito restritiva é difícil de sustentar, chá tira água por alguns dias e treino pesado demais faz desistir na segunda semana.</p>`;
-
   $("#depois").innerHTML = `
-    ${ofertaHtml("oferta1", "O seu plano completo")}
-
-    <section class="sec">
-      <h2>Por que nada funcionou até agora</h2>
-      ${porque}
-      <p><b>O Corpo Leve 28 é um plano para emagrecer de verdade, em casa, com poucos minutos por dia e sem passar fome.</b></p>
+    <section class="block dentro">
+      <h3>Veja por dentro</h3>
+      <p>É assim que o seu plano aparece no celular, logo depois da compra.</p>
+      <div class="dentro-row">
+        <figure><img src="img/dentro-hoje.webp" width="440" height="749" loading="lazy" alt="Tela do dia com café da manhã, almoço, lanche, jantar e treino"><figcaption>O seu dia, passo a passo</figcaption></figure>
+        <figure><img src="img/dentro-treino.webp" width="440" height="749" loading="lazy" alt="Treino A de 15 minutos com os exercícios"><figcaption>Treinos guiados de 15 minutos</figcaption></figure>
+        <figure><img src="img/dentro-cardapio.webp" width="440" height="749" loading="lazy" alt="Cardápio com o jeito de montar o prato"><figcaption>Cardápio com comida de mercado</figcaption></figure>
+      </div>
+      <p class="dentro-nota">Telas reais da área de membros. Arraste para o lado.</p>
     </section>
+
+    ${ofertaHtml("oferta1", "O seu plano completo")}
 
     <section class="sec">
       <h2>Como funcionam os 28 dias</h2>
@@ -181,50 +183,22 @@
       </ol>
     </section>
 
-    <section class="block">
-      <h3>${nome ? nome + ", veja" : "Veja"} o seu dia a dia</h3>
-      <p>Toque em um dia para ver o que você vai fazer.</p>
-      <div class="cal-weeks" id="cal"></div>
-      <div class="day-panel" id="dayPanel" aria-live="polite"></div>
-    </section>
-
-    <section class="block">
-      <h3>Daqui a 28 dias</h3>
-      <div class="vs">
-        <div class="sem"><h4>Se nada mudar</h4><ul><li>A mesma rotina de sempre</li><li>Recomeçar na segunda de novo</li><li>Mais uma dieta abandonada</li></ul></div>
-        <div class="com"><h4>Com o seu plano</h4><ul><li>Alimentação que cabe no seu dia</li><li>Treinos curtos em casa</li><li>Mais disposição</li><li>Um método que cabe na sua rotina</li></ul></div>
-      </div>
-    </section>
-
     ${depoimentos.length ? `<section class="block">
       <h3>Quem já começou</h3>
       ${depoimentos.map(d => `<div class="depo"><div class="stars" aria-label="5 estrelas">★★★★★</div><p>"${esc(d.texto)}"</p><div class="nome">${esc(d.nome)}</div>${d.resultado ? `<span class="res">${esc(d.resultado)}</span>` : ""}</div>`).join("")}
     </section>` : ""}
 
-    <section class="sec fit">
-      <div><h3>É para você se</h3><ul class="yes">
-        <li>Você quer emagrecer e já tentou outras dietas</li>
-        <li>Quer resultado sem academia e sem passar fome</li>
-        <li>Tem de 10 a 20 minutos por dia</li>
-        <li>Cansou de começar e parar dietas</li></ul></div>
-      <div><h3>Não é para você se</h3><ul class="no">
-        <li>Procura uma fórmula mágica sem mudar nada</li>
-        <li>Não está disposta a seguir 28 dias</li></ul></div>
-    </section>
-
     <section class="block guarantee">
       <div class="seal"><strong>${C.garantiaDias}</strong><span>dias de garantia</span></div>
-      <div><h3>Risco zero</h3><p>Siga o plano por ${C.garantiaDias} dias. Se não gostar, você pede o reembolso e recebe 100% de volta. O risco é todo nosso.</p></div>
+      <div><h3>Risco zero</h3><p>Siga o plano por ${C.garantiaDias} dias. Se não gostar, você pede o reembolso e recebe 100% de volta.</p></div>
     </section>
-
-    ${ofertaHtml("oferta2", fezQuiz ? (nome ? nome + ", seu plano está esperando" : "Seu plano está esperando") : "Comece hoje")}
 
     <section class="block">
       <h3>Perguntas frequentes</h3>
       <details><summary>Preciso de academia?</summary><p>Não. Todos os treinos são feitos em casa, sem equipamento, em 10 a 20 minutos.</p></details>
       <details><summary>Vou passar fome?</summary><p>Não. O cardápio usa comida de verdade, em porções que saciam. Nada de shakes nem dietas malucas.</p></details>
       <details><summary>Tenho mais de 50 anos. Funciona para mim?</summary><p>Sim. Os treinos são de baixo impacto e o cardápio foi pensado para o corpo da mulher em todas as fases.</p></details>
-      <details><summary>Funciona para varizes?</summary><p>Emagrecer tira pressão das veias das pernas, e o módulo Pernas Leves ajuda a aliviar a sensação de peso e cansaço com exercícios que estimulam a circulação. Varizes já instaladas devem ser avaliadas por um angiologista, e o plano é um ótimo complemento ao tratamento.</p></details>
+      <details><summary>Funciona para varizes?</summary><p>O módulo Pernas Leves traz exercícios que estimulam a circulação e ajudam a aliviar a sensação de peso nas pernas. Varizes devem ser avaliadas por um angiologista, e o plano é um complemento ao tratamento.</p></details>
       <details><summary>Tenho um problema de saúde. Posso fazer?</summary><p>Converse com o seu médico antes de começar. Ele pode aprovar o plano ou ajustar o que for preciso para você.</p></details>
       <details><summary>Como recebo o acesso?</summary><p>No seu e-mail, logo após a confirmação do pagamento. Você acessa pelo celular.</p></details>
       <details><summary>E se eu não gostar?</summary><p>Você tem ${C.garantiaDias} dias de garantia. É só pedir o reembolso.</p></details>
@@ -254,7 +228,6 @@
 
   function initDepois() {
     T.ligarCheckout();   // link com UTMs + evento de compra antes de sair da página
-    calendario();
     const sticky = $("#sticky"), alvos = [...document.querySelectorAll(".offer, #depois > .btn-buy, .vsl, #vslBuy")];
     const vis = new Set();
     const upd = () => sticky.classList.toggle("show", !vis.size && window.scrollY > 400);
@@ -262,31 +235,6 @@
     alvos.forEach(b => io.observe(b));
     window.addEventListener("scroll", upd, { passive: true });
     window.addEventListener("resize", upd, { passive: true });
-  }
-
-  function calendario() {
-    const fases = [
-      { nome: "Arrancada", meta: "começar com hábitos simples" },
-      { nome: "Queima", meta: "manter o ritmo dos treinos" },
-      { nome: "Firmeza", meta: "firmar as áreas que você marcou" },
-      { nome: "Manutenção", meta: "transformar tudo em hábito" },
-    ];
-    const treinos = yours.filter(m => !["expressa", "doce", "energia"].includes(m));
-    if (!treinos.length) treinos.push("barriga");
-    const mins = yours.includes("expressa") ? 10 : 18;
-    const habitos = ["2 litros de água distribuídos no dia", "Caminhada leve de 10 minutos", "Jantar até 3 horas antes de dormir", "Pernas para cima por 10 minutos à noite", "Café da manhã com proteína", "Dormir 30 minutos mais cedo", "Dia livre consciente, sem culpa"];
-    const extra = yours.includes("doce") ? "Receita do dia: doce sem culpa" : yours.includes("energia") ? "Energia da Manhã: 7 minutos ao acordar" : null;
-    const cal = $("#cal");
-    cal.innerHTML = fases.map((f, w) => `<div class="cal-row"><span>Semana ${w + 1}<br>${f.nome}</span>${[...Array(7)].map((_, d) => `<button class="day" data-d="${w * 7 + d + 1}">${w * 7 + d + 1}</button>`).join("")}</div>`).join("");
-    const pick = n => {
-      cal.querySelectorAll(".day").forEach(b => b.classList.toggle("sel", +b.dataset.d === n));
-      const f = fases[Math.floor((n - 1) / 7)], m = MOD[treinos[(n - 1) % treinos.length]];
-      const data = new Date(Date.now() + (n - 1) * 864e5).toLocaleDateString("pt-BR", { weekday: "long", day: "numeric", month: "numeric" });
-      $("#dayPanel").innerHTML = `<div class="dh">Dia ${n}: ${f.nome}</div><div class="dd">${data}, se você começar hoje</div>
-        <ul><li><b>Alimentação</b>Cardápio da fase ${f.nome.toLowerCase()}: ${f.meta}</li><li><b>Movimento</b>${m.nome}, ${mins} minutos</li><li><b>Hábito</b>${habitos[(n - 1) % 7]}</li>${extra && n % 2 ? `<li><b>Extra</b>${extra}</li>` : ""}</ul>`;
-    };
-    cal.querySelectorAll(".day").forEach(b => b.addEventListener("click", () => pick(+b.dataset.d)));
-    pick(1);
   }
 
   if (/exemplo\.com/.test(C.checkoutUrl || "")) console.warn("Troque checkoutUrl em config.js pelo link real do seu checkout.");

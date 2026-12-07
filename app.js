@@ -224,7 +224,8 @@
         ${slider("meta", "Peso que você quer", 35, 199, 1, "kg")}
         <p class="meta-note" id="metaNote" hidden></p>
         <div class="live"><div><span>Seu IMC hoje</span><strong id="imcLive"></strong></div><div><span>Para chegar lá</span><strong id="difLive"></strong></div></div>
-        <button class="btn btn-main" id="go">Calcular minha meta</button>`;
+        <button class="btn btn-main" id="go">Calcular minha meta</button>
+        <button class="link-btn" id="skipMedidas">Prefiro não informar</button>`;
       function slider(id, label, min, max, stepv, un) {
         return `<div class="slider"><div class="slider-top"><label for="r-${id}">${label}</label>
             <div class="stepper"><button type="button" class="stp" data-k="${id}" data-d="-1" aria-label="Diminuir ${label.toLowerCase()}">−</button><output id="o-${id}" for="r-${id}"></output><button type="button" class="stp" data-k="${id}" data-d="1" aria-label="Aumentar ${label.toLowerCase()}">+</button></div></div>
@@ -258,6 +259,7 @@
       }));
       upd();
       $("#go").addEventListener("click", () => { Object.assign(answers, v); next(); });
+      $("#skipMedidas").addEventListener("click", () => { delete answers.altura; delete answers.peso; delete answers.meta; next(); });
     }
 
     else if (step.type === "loading") {
@@ -285,7 +287,7 @@
         $("#fg").style.strokeDashoffset = CIRC * (1 - p / 100);
         lis.forEach((li, i) => { if (p >= ((i + 1) / lis.length) * 100 - 2) li.classList.add("done"); });
         if (p >= 100) { stopLoading(); setTimeout(() => { if (STEPS[idx].type === "loading") next(); }, 600); }
-      }, 55);
+      }, 30);   // cerca de 3 segundos
     }
   }
 
@@ -296,7 +298,6 @@
   // ---------- Fim do quiz: vai direto para a página do resultado + vídeo ----------
   let finished = false;
   function finish() {
-    if (!answers.peso) return toIntro();
     stopLoading();
     $("#progress").style.width = "100%";
     salvar();

@@ -621,3 +621,11 @@ body.vendas .btn-buy:active { animation: none; transform: scale(.98); }
 #estatico ~ #topo:empty { display: none; }
 /* Projeção sem quilos garantidos */
 .proj-stats strong.sm { font-size: 20px; }
+
+/* "Veja por dentro": telas reais da área de membros, arrastando para o lado */
+.dentro .dentro-row { display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; margin: 12px -18px 0; padding: 4px 18px 12px; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
+.dentro .dentro-row::-webkit-scrollbar { display: none; }
+.dentro figure { flex: 0 0 58%; max-width: 230px; margin: 0; scroll-snap-align: start; }
+.dentro img { display: block; width: 100%; height: auto; border-radius: 18px; border: 1px solid var(--line); box-shadow: 0 10px 24px rgba(42,18,48,.14); background: #F7F4F9; }
+.dentro figcaption { margin-top: 8px; font-size: 13px; font-weight: 700; color: var(--ink); text-align: center; }
+.dentro .dentro-nota { margin-top: 2px; font-size: 12px; color: var(--soft); }
